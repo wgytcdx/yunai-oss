@@ -1,6 +1,6 @@
 # Yunai (芋艿)
 
-[![Version](https://img.shields.io/badge/version-v1.7.1-10b981)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.7.2-10b981)](./CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 [![Manifest](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3%20(%3E%3D135)-2563eb)](./public/manifest.json)
 [![OCR](https://img.shields.io/badge/OCR-100%25%20Local%20Tesseract%20WASM-8b5cf6)](./THIRD_PARTY_NOTICES.md)
@@ -94,7 +94,7 @@ flowchart LR
 
 ### Option A: Load Pre-Built Release ZIP (No Node.js Needed)
 
-1. Download `yunai-v1.7.1-chrome-mv3.zip` from **Releases** and extract it to a permanent local folder.
+1. Download `yunai-v1.7.2-chrome-mv3.zip` from **Releases** and extract it to a permanent local folder.
 2. Open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, click **Load unpacked**, and select the extracted folder.
 3. Go to **Settings → AI Service**, enter your OpenAI-compatible, Anthropic, or Gemini API key, and start selecting text or press `Ctrl/Cmd + K` on any webpage.
 

@@ -1,5 +1,9 @@
 # 版本变更记录
 
+## 1.7.2 - 2026-12-05
+
+- 云端原生扩展弹窗冒烟测试切换至官方 Chrome for Testing：适配品牌版 Chrome 137+ 移除 `--load-extension` 的上游变更，在 GitHub Actions 中通过 `@puppeteer/browsers` 安装原生 Chrome for Testing 二进制执行 MV3 Service Worker 与工具栏弹窗几何实测。
+
 ## 1.7.1 - 2026-12-05
 
 - 云端 GitHub Actions Ubuntu 24.04 构建与无头测试兼容加固：为 `scripts/check-toolbar-popup.mjs` 补齐 Linux 容器环境 `--no-sandbox` / `--disable-dev-shm-usage` 参数与调试管道错误监听，消除 AppArmor 非特权命名空间限制导致的 `ECONNRESET` 退出；升级工作流至 Node 24 原生的 `actions/checkout@v6` 与 `actions/setup-node@v6`，并支持推送 `v*` 标签自动发布预构建 ZIP Release。

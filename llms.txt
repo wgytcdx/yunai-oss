@@ -1,10 +1,10 @@
-# Yunai / 芋艿 (v1.7.1) — LLM & Agent Context Index
+# Yunai / 芋艿 (v1.7.2) — LLM & Agent Context Index
 
 > Local-first, zero-telemetry Chrome / Edge Manifest V3 intelligent web assistant extension: selection actions, native SidePanel, offline WASM Tesseract OCR, 33 built-in `@Skill` browser automations, 5-in-1 page workbench, and pluggable AI channels (OpenAI / Anthropic / Gemini Direct API, DSH Agent SSE Gateway, or Custom HTTP Stream).
 
 ## 1. Required Prerequisites (Minimum to Run)
 - **Browser**: Google Chrome or Microsoft Edge `>= 135` (Manifest V3, `sidePanel`, `offscreen`, `userScripts`).
-- **Build Runtime (for source builds)**: Node.js `>= 20.11` (Node.js 22 LTS recommended). End users can alternatively load the pre-built `yunai-v1.7.1-chrome-mv3.zip` from GitHub Releases without Node.js.
+- **Build Runtime (for source builds)**: Node.js `>= 20.11` (Node.js 22 LTS recommended). End users can alternatively load the pre-built `yunai-v1.7.2-chrome-mv3.zip` from GitHub Releases without Node.js.
 - **At Least One AI Channel (or Local Demo Mode)**:
   1. **Model API Direct (Out-of-the-Box Default, `serviceMode: "external"`)**: Standard OpenAI-compatible Chat Completions, Anthropic Messages, or Google Gemini SSE API.
   2. **Optional DSH Agent (`serviceMode: "dsh"`)**: Connects to local/intranet DSH via the bundled zero-npm-dependency HTTP/SSE gateway (`integrations/dsh-yunai-gateway`), supporting real-time token streaming, interactive approval/question cards, and user-approved `yunai_read_page`.

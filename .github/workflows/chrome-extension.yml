@@ -36,9 +36,10 @@ jobs:
       - name: Package deterministic MV3 extension ZIP
         run: npm run pack:zip
 
-      - name: Check native toolbar popup geometry
+      - name: Check native toolbar popup geometry (Chrome for Testing)
         run: |
-          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium)"
+          npx --yes @puppeteer/browsers@2 install chrome@stable --path "$RUNNER_TEMP/cft"
+          CHROME_BIN="$(find "$RUNNER_TEMP/cft" -type f -name chrome -executable | head -n 1)"
           test -n "$CHROME_BIN"
           xvfb-run -a node scripts/check-toolbar-popup.mjs "$CHROME_BIN"
 

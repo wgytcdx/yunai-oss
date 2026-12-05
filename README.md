@@ -1,6 +1,6 @@
 # 芋艿 · Yunai
 
-[![Version](https://img.shields.io/badge/version-v1.7.1-10b981)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.7.2-10b981)](./CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 [![Manifest](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3%20(%3E%3D135)-2563eb)](./public/manifest.json)
 [![OCR](https://img.shields.io/badge/OCR-100%25%20Local%20Tesseract%20WASM-8b5cf6)](./THIRD_PARTY_NOTICES.md)
@@ -12,7 +12,7 @@
 
 面向深度网页阅读、跨系统表单流转、本地离线截图 OCR 与多模型/Agent 协同的**本地优先、零遥测 Chrome / Edge Manifest V3 智能工作台扩展**。
 
-当前版本：**1.7.1** · [实机演示图集](docs/product-showcase.md) · [核心特性](#-核心特性) · [系统架构](#-系统架构) · [快速开始](#-开箱即用快速开始) · [网页工具与 Skill](#-五合一网页工具与-33-项内置-skill) · [安全与隐私](#-安全与隐私边界) · [文档索引](#-目录结构与文档索引) · [社区与致谢](#-社区与致谢) · [版本记录](CHANGELOG.md)
+当前版本：**1.7.2** · [实机演示图集](docs/product-showcase.md) · [核心特性](#-核心特性) · [系统架构](#-系统架构) · [快速开始](#-开箱即用快速开始) · [网页工具与 Skill](#-五合一网页工具与-33-项内置-skill) · [安全与隐私](#-安全与隐私边界) · [文档索引](#-目录结构与文档索引) · [社区与致谢](#-社区与致谢) · [版本记录](CHANGELOG.md)
 
 ---
 
@@ -95,7 +95,7 @@ flowchart LR
 
 #### 方式 A：直接加载预编译 Release 包（普通用户推荐，免装 Node.js）
 
-1. 前往本仓库 **Releases** 页面下载最新 `yunai-v1.7.1-chrome-mv3.zip` 并解压到本地固定目录（保持目录位置不变以便后续平滑升级保留配置）。
+1. 前往本仓库 **Releases** 页面下载最新 `yunai-v1.7.2-chrome-mv3.zip` 并解压到本地固定目录（保持目录位置不变以便后续平滑升级保留配置）。
 2. 在浏览器地址栏打开 `chrome://extensions`（或 `edge://extensions`），开启右上角**开发者模式**，点击**加载已解压的扩展程序**并选择解压目录。
 3. 打开芋艿**设置 → AI 服务**，选择 `OpenAI / Anthropic / Gemini` 填入 API Key 与模型名称，即可在任意网页划词、按 `Ctrl/Cmd + K` 对话或打开侧栏使用。
 

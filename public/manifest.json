@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "135",
   "name": "芋艿",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "本地优先的网页智能工作助手，支持资料阅读、划词处理、离线截图 OCR、字段搬运、状态关注、故障现场与 33+ 浏览器技能，可直连主流模型 API、DSH 或自定义流式服务。",
   "permissions": [
     "sidePanel",
