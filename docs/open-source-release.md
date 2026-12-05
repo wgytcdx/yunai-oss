@@ -15,7 +15,7 @@ node scripts/audit-public-history.mjs --repo ../yunai-oss
 
 ## 当前发布基线状态
 
-- **当前版本**：`v1.7.0`（同步自开发主干 `aa8ea6c`）
+- **当前版本**：`v1.7.1`（同步自开发主干 `8a283fd`）
 - **公开历史审计（`audit-public-history.mjs`）**：`PASSED (ok: true, findings: 0)`
 - **第三方许可证与图标合规**：`PASSED`（图标由 `scripts/generate-icons.mjs` 原创确定性生成，详见 `THIRD_PARTY_NOTICES.md`）
 

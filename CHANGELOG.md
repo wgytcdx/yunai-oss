@@ -1,5 +1,9 @@
 # 版本变更记录
 
+## 1.7.1 - 2026-12-05
+
+- 云端 GitHub Actions Ubuntu 24.04 构建与无头测试兼容加固：为 `scripts/check-toolbar-popup.mjs` 补齐 Linux 容器环境 `--no-sandbox` / `--disable-dev-shm-usage` 参数与调试管道错误监听，消除 AppArmor 非特权命名空间限制导致的 `ECONNRESET` 退出；升级工作流至 Node 24 原生的 `actions/checkout@v6` 与 `actions/setup-node@v6`，并支持推送 `v*` 标签自动发布预构建 ZIP Release。
+
 ## 1.7.0 - 2026-12-05
 
 - 开源正式版里程碑与单源双轨发布体系（`yunai` ↔ `yunai-oss`）：建立对标 `agent-console` 的同源单代码库双仓自动同步与防脑裂闭环（`scripts/oss-sync.mjs` + 只读 `pre-commit` 钩子 + `scripts/release-sync.mjs` 7 处版本号锁步强校验 + `scripts/pack-extension.mjs` 跨平台确定性 ZIP 打包）。

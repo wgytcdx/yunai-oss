@@ -16,12 +16,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "22.13.0"
           cache: npm
 
       - name: Install dependencies
@@ -36,20 +36,11 @@ jobs:
       - name: Package deterministic MV3 extension ZIP
         run: npm run pack:zip
 
-      - name: Set up Chrome
-        uses: browser-actions/setup-chrome@v1
-
       - name: Check native toolbar popup geometry
-        run: xvfb-run -a node scripts/check-toolbar-popup.mjs chrome
-
-      - name: Upload extension ZIP artifact
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: yunai-chrome-mv3-zip
-          path: release-artifacts/*.zip
-          retention-days: 7
-          if-no-files-found: error
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium)"
+          test -n "$CHROME_BIN"
+          xvfb-run -a node scripts/check-toolbar-popup.mjs "$CHROME_BIN"
 
   release:
     name: Publish GitHub Release
@@ -61,13 +52,19 @@ jobs:
       contents: write
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Download verified extension ZIP
-        uses: actions/download-artifact@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
         with:
-          name: yunai-chrome-mv3-zip
-          path: release-artifacts
+          node-version: "22.13.0"
+          cache: npm
+
+      - name: Build and package release ZIP
+        run: |
+          npm ci
+          npm run build
+          npm run pack:zip
 
       - name: Create or update GitHub Release
         env:
