@@ -58,7 +58,7 @@ export async function readServiceSecrets(): Promise<StoredServiceSecrets> {
       const req = tx.objectStore(STORE_NAME).get(RECORD_KEY);
       req.onsuccess = () => {
         const value = req.result as StoredServiceSecrets | undefined;
-        resolve(value && typeof value === "object" ? { ...value } : { ...memoryFallback });
+        resolve(normalizeSecrets(value && typeof value === "object" ? value : memoryFallback));
       };
       req.onerror = () => resolve({ ...memoryFallback });
     });
@@ -67,22 +67,34 @@ export async function readServiceSecrets(): Promise<StoredServiceSecrets> {
   }
 }
 
-export async function writeServiceSecrets(secrets: StoredServiceSecrets): Promise<void> {
-  if (!isTrustedExtensionRuntime()) return;
-  memoryFallback = { ...secrets };
+export async function writeServiceSecrets(secrets: StoredServiceSecrets): Promise<boolean> {
+  if (!isTrustedExtensionRuntime()) return false;
+  const normalized = normalizeSecrets(secrets);
+  memoryFallback = normalized;
   const pendingDb = openSecretDb();
-  if (!pendingDb) return;
+  if (!pendingDb) return false;
   try {
     const db = await pendingDb;
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).put({ ...secrets }, RECORD_KEY);
+      tx.objectStore(STORE_NAME).put({ ...normalized }, RECORD_KEY);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error ?? new Error("保存凭据失败。"));
     });
+    return true;
   } catch {
-    // Fallback remains in memory if IndexedDB is unavailable in test mocks.
+    return false;
   }
+}
+
+function normalizeSecrets(value: unknown): StoredServiceSecrets {
+  if (!value || typeof value !== "object") return {};
+  const source = value as Record<string, unknown>;
+  const result: StoredServiceSecrets = {};
+  for (const key of ["openaiApiKey", "anthropicApiKey", "geminiApiKey", "dshToken"] as const) {
+    if (typeof source[key] === "string") result[key] = source[key];
+  }
+  return result;
 }
 
 export function extractSecretsFromSettings(settings: YunaiSettings): StoredServiceSecrets {

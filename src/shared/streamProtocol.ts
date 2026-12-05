@@ -1,5 +1,8 @@
 import { stripImageData } from "./materialContext";
 
+const MAX_STREAM_DEPTH = 32;
+const MAX_STREAM_CONTENT_CHARS = 1_000_000;
+
 export type YunaiStreamPayload =
   | { type: "content"; content: string }
   | { type: "thinkingDone" }
@@ -30,13 +33,14 @@ export function parseYunaiProtocolPayload(value: string): YunaiStreamPayload {
     return { type: "final" };
   }
 
-  return normalizeContent(extractStreamContent(parsed));
+  return normalizeContent(extractStreamContent(parsed, 0));
 }
 
-function extractStreamContent(value: unknown): string {
+function extractStreamContent(value: unknown, depth: number): string {
+  if (depth > MAX_STREAM_DEPTH) return "";
   if (typeof value === "string") {
     const parsed = parseJsonString(value);
-    return parsed === null ? value : extractStreamContent(parsed) || value;
+    return parsed === null ? value : extractStreamContent(parsed, depth + 1) || value;
   }
 
   if (!value || typeof value !== "object") {
@@ -44,7 +48,7 @@ function extractStreamContent(value: unknown): string {
   }
 
   const record = value as Record<string, unknown>;
-  const yunaiContent = extractYunaiServiceContent(record);
+  const yunaiContent = extractYunaiServiceContent(record, depth + 1);
   if (yunaiContent) {
     return yunaiContent;
   }
@@ -69,13 +73,13 @@ function extractStreamContent(value: unknown): string {
     readString(record.delta) ||
     readString(record.message) ||
     readString(record.answer) ||
-    extractStreamContent(record.data) ||
-    extractStreamContent(record.result)
+    extractStreamContent(record.data, depth + 1) ||
+    extractStreamContent(record.result, depth + 1)
   );
 }
 
-function extractYunaiServiceContent(record: Record<string, unknown>): string {
-  const processContent = extractYunaiProcessContent(record.process);
+function extractYunaiServiceContent(record: Record<string, unknown>, depth: number): string {
+  const processContent = extractYunaiProcessContent(record.process, depth + 1);
   if (processContent) {
     return processContent;
   }
@@ -93,21 +97,22 @@ function extractYunaiServiceContent(record: Record<string, unknown>): string {
   const output = record.output;
   if (typeof output === "string") {
     const parsedOutput = parseJsonString(output);
-    return parsedOutput === null ? output : extractStreamContent(parsedOutput);
+    return parsedOutput === null ? output : extractStreamContent(parsedOutput, depth + 1);
   }
 
   if (output && typeof output === "object") {
     const outputRecord = output as Record<string, unknown>;
-    return readString(outputRecord.model_res) || extractStreamContent(outputRecord);
+    return readString(outputRecord.model_res) || extractStreamContent(outputRecord, depth + 1);
   }
 
   return "";
 }
 
-function extractYunaiProcessContent(value: unknown): string {
+function extractYunaiProcessContent(value: unknown, depth: number): string {
+  if (depth > MAX_STREAM_DEPTH) return "";
   if (typeof value === "string") {
     const parsed = parseJsonString(value);
-    return parsed === null ? value : extractYunaiProcessContent(parsed);
+    return parsed === null ? value : extractYunaiProcessContent(parsed, depth + 1);
   }
 
   if (!value || typeof value !== "object") {
@@ -119,7 +124,7 @@ function extractYunaiProcessContent(value: unknown): string {
 
   if (typeof data === "string") {
     const parsedData = parseJsonString(data);
-    return parsedData === null ? data : extractYunaiProcessContent({ data: parsedData });
+    return parsedData === null ? data : extractYunaiProcessContent({ data: parsedData }, depth + 1);
   }
 
   if (data && typeof data === "object") {
@@ -150,12 +155,12 @@ function parseJsonString(value: string): unknown | null {
 }
 
 function normalizeContent(content: string): YunaiStreamPayload {
-  const normalized = content.trim();
+  const normalized = content.slice(0, MAX_STREAM_CONTENT_CHARS).trim();
   if (!normalized) return { type: "ignore" };
   if (normalized === "生成答案" || normalized.startsWith("已完成思考")) {
     return { type: "thinkingDone" };
   }
-  return { type: "content", content };
+  return { type: "content", content: content.slice(0, MAX_STREAM_CONTENT_CHARS) };
 }
 
 function readError(record: Record<string, unknown>): string {

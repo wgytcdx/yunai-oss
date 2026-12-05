@@ -30,12 +30,12 @@ describe("field transfer command boundary",()=>{
     expect((await call("apply",{id})).ok).toBe(false);
     expect((await call("preview",{}, {id:"ext",url:page,tab:{id:1}})).ok).toBe(false);
   });
-  it("rejects forged picker results and does not auto-retry an uncertain fill",async()=>{
+  it("rejects forged picker results and preserves a preview after an uncertain fill",async()=>{
     const forged=await call("picked",{id:"wrong",field:{value:"payload"},target},{id:"ext",url:page,tab:{id:1}});
     expect(forged.ok).toBe(false);expect(session[TRANSFER_KEY].cards).toHaveLength(1);
     await call("preview");const id=session[TRANSFER_KEY].preview.id;
     send.mockRejectedValueOnce(new Error("document disappeared"));expect((await call("apply",{id})).ok).toBe(false);
-    expect(session[TRANSFER_KEY].preview).toBeUndefined();expect((await call("apply",{id})).ok).toBe(false);
+    expect(session[TRANSFER_KEY].preview.id).toBe(id);expect((await call("apply",{id})).ok).toBe(true);
   });
   it("preserves destination field bindings after undo so users can edit and re-apply",async()=>{
     await call("preview");const id=session[TRANSFER_KEY].preview.id;

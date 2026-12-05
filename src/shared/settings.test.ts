@@ -90,6 +90,11 @@ describe("settings prompts", () => {
     expect(isDomainExcluded("service.example.com", settings.excludedDomains)).toBe(true);
   });
 
+  it("ignores malformed site exclusion entries", () => {
+    const settings = mergeSettings({ excludedDomains: ["valid.example", 42, null] as unknown as string[] });
+    expect(settings.excludedDomains).toEqual(["valid.example"]);
+  });
+
   it("upgrades the previous built-in prompt without overwriting a custom prompt", () => {
     const oldExplain = [
       "你是一个专业、严谨的内容解释助手。请对用户提供的文本进行清晰解释，帮助用户快速理解含义、背景和关键概念。",

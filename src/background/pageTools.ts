@@ -1,12 +1,16 @@
 import { getSettings, isDomainExcluded } from "../shared/settings";
 import { DRAFT_KEY, MONITOR_ALARM, TOOLS_KEY, normalizeObservedText, observedChange, pageUrl, sameDocument,
-  validateMonitor, type MonitorDraft, type PageMonitor, type PageTarget, type ReplayStep, type ToolsStore } from "../shared/pageTools";
+  validateMonitor, type MonitorDraft, type PageMonitor, type PageNotice, type PageTarget, type ReplayStep, type ToolsStore } from "../shared/pageTools";
 
 let writes: Promise<unknown> = Promise.resolve();
 let draftEvents: Promise<unknown> = Promise.resolve();
 export async function readTools(): Promise<ToolsStore> {
   const data = await chrome.storage.local.get(TOOLS_KEY);
-  return data[TOOLS_KEY] ?? { monitors: [], notices: [] };
+  const stored = data[TOOLS_KEY] as Partial<ToolsStore> | undefined;
+  return {
+    monitors: Array.isArray(stored?.monitors) ? stored.monitors.filter(Boolean) as PageMonitor[] : [],
+    notices: Array.isArray(stored?.notices) ? stored.notices.filter(Boolean) as PageNotice[] : []
+  };
 }
 export function updateTools<T>(operation: (store: ToolsStore) => T): Promise<T> {
   const next = writes.catch(() => undefined).then(async () => {

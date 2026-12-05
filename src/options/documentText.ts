@@ -1,6 +1,10 @@
 import { FRONTEND_CODE_EXTENSIONS, LEGACY_FILENAME_ONLY_EXTENSIONS, TEXT_LIKE_EXTENSIONS } from "../shared/navigationSearch";
 
 const MAX_FILE_SIZE_FOR_TEXT_EXTRACTION = 8 * 1024 * 1024;
+const MAX_EXTRACTED_TEXT_CHARS = 5200;
+const MAX_ARCHIVE_ENTRIES = 1024;
+const MAX_ARCHIVE_ENTRY_BYTES = 8 * 1024 * 1024;
+const MAX_ARCHIVE_TOTAL_BYTES = 32 * 1024 * 1024;
 const TEXT_EXTRACTABLE_EXTENSION_SET = new Set<string>([...TEXT_LIKE_EXTENSIONS, ...FRONTEND_CODE_EXTENSIONS]);
 const LEGACY_FILENAME_ONLY_EXTENSION_SET = new Set<string>(LEGACY_FILENAME_ONLY_EXTENSIONS);
 
@@ -12,13 +16,15 @@ export async function extractDocumentText(file: File, extension: string): Promis
   try {
     if (TEXT_EXTRACTABLE_EXTENSION_SET.has(extension)) {
       const text = await file.text();
-      return extension === ".rtf" ? stripRtfText(text) : text;
+      return truncateExtractedText(extension === ".rtf" ? stripRtfText(text) : text);
     }
 
     if (extension === ".docx") {
+      const arrayBuffer = await file.arrayBuffer();
+      await validateArchiveBudget(arrayBuffer);
       const mammoth = await import("mammoth");
-      const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
-      return result.value;
+      const result = await mammoth.extractRawText({ arrayBuffer });
+      return truncateExtractedText(result.value);
     }
 
     if (extension === ".pptx") {
@@ -35,11 +41,10 @@ export async function extractDocumentText(file: File, extension: string): Promis
   return "";
 }
 
-const MAX_EXTRACTED_TEXT_CHARS = 5200;
-
 async function extractPptxText(arrayBuffer: ArrayBuffer): Promise<string> {
   const { default: JSZip } = await import("jszip");
   const zip = await JSZip.loadAsync(arrayBuffer);
+  validateZipEntries(Object.values(zip.files));
   const slideFiles = Object.values(zip.files)
     .filter((file) => /^ppt\/slides\/slide\d+\.xml$/i.test(file.name))
     .sort((first, second) => getSlideNumber(first.name) - getSlideNumber(second.name));
@@ -54,13 +59,16 @@ async function extractPptxText(arrayBuffer: ArrayBuffer): Promise<string> {
     for (const node of nodes) {
       const part = node.textContent ?? "";
       if (!part) continue;
-      texts.push(part);
-      charCount += part.length + 1;
+      const remaining = MAX_EXTRACTED_TEXT_CHARS - charCount;
+      const limited = part.slice(0, remaining);
+      if (limited) texts.push(limited);
+      charCount += limited.length + 1;
+      if (limited.length < part.length) break;
     }
     if (charCount >= MAX_EXTRACTED_TEXT_CHARS) break;
   }
 
-  return texts.join("\n");
+  return truncateExtractedText(texts.join("\n"));
 }
 
 let sharedPdfWorker: { destroy?: () => void } | null = null;
@@ -91,20 +99,49 @@ async function extractPdfText(arrayBuffer: ArrayBuffer): Promise<string> {
       for (const item of textContent.items) {
         const part = getPdfTextItemString(item);
         if (!part) continue;
-        texts.push(part);
-        charCount += part.length + 1;
+        const remaining = MAX_EXTRACTED_TEXT_CHARS - charCount;
+        const limited = part.slice(0, remaining);
+        if (limited) texts.push(limited);
+        charCount += limited.length + 1;
+        if (limited.length < part.length) break;
       }
       page.cleanup();
       if (charCount >= MAX_EXTRACTED_TEXT_CHARS) break;
     }
   } finally {
-    await document.destroy();
+    await document.cleanup();
     sharedPdfWorkerTimer = window.setTimeout(() => {
       sharedPdfWorker?.destroy?.();
       sharedPdfWorker = null;
     }, 30_000);
   }
-  return texts.join("\n");
+  return truncateExtractedText(texts.join("\n"));
+}
+
+async function validateArchiveBudget(arrayBuffer: ArrayBuffer): Promise<void> {
+  const { default: JSZip } = await import("jszip");
+  const zip = await JSZip.loadAsync(arrayBuffer);
+  validateZipEntries(Object.values(zip.files));
+}
+
+function validateZipEntries(files: Array<{ dir?: boolean; name: string; _data?: { uncompressedSize?: number } }>): void {
+  let totalBytes = 0;
+  let fileCount = 0;
+  for (const file of files) {
+    if (file.dir) continue;
+    fileCount += 1;
+    if (fileCount > MAX_ARCHIVE_ENTRIES) throw new Error("压缩文档条目过多。");
+    const size = file._data?.uncompressedSize;
+    if (!Number.isFinite(size) || size! < 0 || size! > MAX_ARCHIVE_ENTRY_BYTES) {
+      throw new Error("压缩文档单个条目过大。");
+    }
+    totalBytes += size!;
+    if (totalBytes > MAX_ARCHIVE_TOTAL_BYTES) throw new Error("压缩文档展开后过大。");
+  }
+}
+
+export function truncateExtractedText(text: string): string {
+  return text.slice(0, MAX_EXTRACTED_TEXT_CHARS);
 }
 
 function getPdfTextItemString(item: unknown): string {

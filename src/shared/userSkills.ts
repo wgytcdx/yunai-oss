@@ -336,6 +336,9 @@ export function parseUserSkillSource(
         maxIntervalMinutes: positive(raw.schedule.maxIntervalMinutes, filename, "maxIntervalMinutes")
       }
     : undefined;
+  if (schedule && (schedule.minIntervalMinutes > schedule.defaultIntervalMinutes || schedule.defaultIntervalMinutes > schedule.maxIntervalMinutes)) {
+    throw new Error(`${filename} 的调度区间顺序无效`);
+  }
   return {
     id: raw.id!,
     name: raw.name!,
@@ -375,7 +378,8 @@ export async function loadStoredUserSkills(): Promise<StoredUserSkill[]> {
   if (typeof chrome === "undefined" || !chrome.storage?.local) {
     if (typeof window === "undefined") return [];
     const fallback = window.localStorage.getItem(YUNAI_USER_SKILLS_KEY);
-    return fallback ? sanitize(JSON.parse(fallback)) : [];
+    try { return fallback ? sanitize(JSON.parse(fallback)) : []; }
+    catch { return []; }
   }
   const stored = await chrome.storage.local.get(YUNAI_USER_SKILLS_KEY);
   return sanitize(stored[YUNAI_USER_SKILLS_KEY]);

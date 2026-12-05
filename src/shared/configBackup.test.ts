@@ -39,6 +39,7 @@ describe("配置快照模型", () => {
     expect(validateConfigSnapshot({ schema: "other" }).ok).toBe(false);
     expect(validateConfigSnapshot({ schema: "yunai-config-backup", version: 99, data: {} }).ok).toBe(false);
     expect(validateConfigSnapshot({ schema: "yunai-config-backup", version: 1, data: { unknown: {} } }).ok).toBe(false);
+    expect(validateConfigSnapshot({ schema: "yunai-config-backup", version: 1, data: { settings: "damaged" } }).ok).toBe(false);
   });
 
   it("汇总各分区数量与体积", () => {

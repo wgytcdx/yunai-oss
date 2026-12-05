@@ -7,6 +7,13 @@
 - 零私有耦合加固与公开合规门禁：清空自定义流式服务默认专网地址并统一使用 RFC 2606 标准示例域名，剥离单测本机绝对路径与仓库历史构建压缩包；新增 `scripts/audit-public-history.mjs` 全量 Git 历史与加盐 SHA-256 零明文身份摘要审计门禁，并接入单元测试与 GitHub Actions CI。
 - 补齐开源许可证、社区治理套件与双语文档图集：新增 MIT `LICENSE`、`THIRD_PARTY_NOTICES.md`、`SECURITY.md`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`docs/open-source-release.md`、中英双语 `README`、高清无隐私实机演示图集（`docs/product-showcase.md`）与 `llms.txt`。
 
+## 1.6.16 - 2026-12-03
+
+- 修复凭据保险箱写入失败后的设置丢失、损坏存储与配置导入崩溃边界。
+- 修复 DSH 同会话并发串流、断线任务残留、字段搬运失败状态和流式响应无上限问题。
+- 限制本地文档索引的快捷方式数量、压缩包展开资源和单次文本提取大小。
+- 修复定时 Skill 目标页面匹配、调度区间校验与网关 Windows 测试包装器。
+
 ## 1.6.15 - 2026-12-01
 
 - 恢复 DSH Agent 实时逐字流式输出：在 `dsh-yunai-gateway`（`0.3.3`）中接入 DSH 主机 `agent/assistant-stream` 实时增量帧订阅并开启 SSE 连接 `TCP_NODELAY` 与响应头即时冲刷，修复此前仅等待持久 `assistant/message` 结算导致整段回复结束后才一次性显示的问题；同步支持工具调用前置说明与模型失败重试的 `replace` 自动回退及持久结算去重，并为扩展后台、页内浮窗/侧栏、浏览器侧栏与页内改写补齐首包零延迟流式渲染与 `replace` 对齐机制。

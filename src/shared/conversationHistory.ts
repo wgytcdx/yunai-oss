@@ -138,11 +138,17 @@ function touchSearchIndexCache(): void {
   }, SEARCH_CACHE_TTL_MS);
 }
 
+function invalidateSearchIndexCache(): void {
+  searchIndexCache = null;
+  if (searchIndexTimer) clearTimeout(searchIndexTimer);
+  searchIndexTimer = null;
+}
+
 function toIndexedEntry(record: ConversationRecord): IndexedConversationEntry {
   const messages = record.messages.map((message) => ({
-    role: message.role,
-    content: message.content,
-    lowered: message.content.toLocaleLowerCase()
+    role: (message.role === "user" ? "user" : "assistant") as IndexedMessagePreview["role"],
+    content: typeof message.content === "string" ? message.content : "",
+    lowered: typeof message.content === "string" ? message.content.toLocaleLowerCase() : ""
   }));
   let defaultPreview: IndexedMessagePreview | undefined;
   for (let index = messages.length - 1; index >= 0; index -= 1) {
@@ -153,8 +159,8 @@ function toIndexedEntry(record: ConversationRecord): IndexedConversationEntry {
   }
   return {
     id: record.id,
-    title: record.title,
-    loweredTitle: record.title.toLocaleLowerCase(),
+    title: typeof record.title === "string" ? record.title : "未命名对话",
+    loweredTitle: typeof record.title === "string" ? record.title.toLocaleLowerCase() : "未命名对话",
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
     turnCount: record.messages.filter((message) => message.role === "assistant").length,
@@ -228,6 +234,7 @@ export async function saveConversation(record: ConversationRecord, expectedRevis
     const store = transaction.objectStore(STORE_NAME);
     const request = store.get(record.id);
     let result: SaveConversationResult | null = null;
+    let indexedRecord: ConversationRecord | null = null;
     request.onsuccess = () => {
       const previous = request.result as ConversationRecord | undefined;
       const conflict = previous ? previous.revision !== expectedRevision : expectedRevision !== 0;
@@ -248,11 +255,14 @@ export async function saveConversation(record: ConversationRecord, expectedRevis
       };
       store.put(stripImageData(next));
       result = { id, revision: next.revision, forked: conflict };
-      upsertSearchIndexEntry(next);
+      indexedRecord = next;
     };
-    transaction.oncomplete = () => resolve(result!);
-    transaction.onerror = () => reject(transaction.error ?? new Error("保存历史对话失败。"));
-    transaction.onabort = () => reject(transaction.error ?? new Error("保存历史对话已中止。"));
+    transaction.oncomplete = () => {
+      if (indexedRecord) upsertSearchIndexEntry(indexedRecord);
+      resolve(result!);
+    };
+    transaction.onerror = () => { invalidateSearchIndexCache(); reject(transaction.error ?? new Error("保存历史对话失败。")); };
+    transaction.onabort = () => { invalidateSearchIndexCache(); reject(transaction.error ?? new Error("保存历史对话已中止。")); };
   });
 }
 
@@ -273,8 +283,6 @@ export async function updateConversationMeta(id: string, change: ConversationMet
       if (change.type === "delete") {
         updated = record;
         store.delete(id);
-        searchIndexCache?.delete(id);
-        touchSearchIndexCache();
         return;
       }
       if (change.type === "rename") {
@@ -292,12 +300,20 @@ export async function updateConversationMeta(id: string, change: ConversationMet
       } else {
         updated = { ...record, archivedAt: undefined };
       }
+      updated.updatedAt = Date.now();
       store.put(updated);
-      upsertSearchIndexEntry(updated);
     };
-    transaction.oncomplete = () => resolve(updated!);
-    transaction.onerror = () => reject(transaction.error ?? new Error("更新对话失败。"));
-    transaction.onabort = () => reject(transaction.error ?? new Error("更新对话已中止。"));
+    transaction.oncomplete = () => {
+      if (change.type === "delete") {
+        searchIndexCache?.delete(id);
+        touchSearchIndexCache();
+      } else if (updated) {
+        upsertSearchIndexEntry(updated);
+      }
+      resolve(updated!);
+    };
+    transaction.onerror = () => { invalidateSearchIndexCache(); reject(transaction.error ?? new Error("更新对话失败。")); };
+    transaction.onabort = () => { invalidateSearchIndexCache(); reject(transaction.error ?? new Error("更新对话已中止。")); };
   });
 }
 
@@ -399,21 +415,66 @@ export async function importConversations(
   const db = await openDb();
   const existing = mode === "replace" ? [] : await listAllConversations();
   const known = new Set(existing.map((record) => record.id));
-  const valid = records.filter((record) => record && typeof record.id === "string" && Array.isArray(record.messages));
+  const valid = records.map((record) => normalizeImportedConversation(record)).filter((record): record is ConversationRecord => Boolean(record));
   return new Promise((resolve, reject) => {
     const transaction = db.transaction(STORE_NAME, "readwrite");
     const store = transaction.objectStore(STORE_NAME);
     let imported = 0;
+    let skipped = records.length - valid.length;
+    const written: ConversationRecord[] = [];
     for (const record of valid) {
-      if (mode === "merge" && known.has(record.id)) continue;
+      if (known.has(record.id)) { skipped += 1; continue; }
       const sanitized = stripImageData(record) as ConversationRecord;
       store.put(sanitized);
-      upsertSearchIndexEntry(sanitized);
+      written.push(sanitized);
+      known.add(record.id);
       imported += 1;
     }
-    transaction.oncomplete = () => resolve({ imported, skipped: records.length - valid.length });
-    transaction.onerror = () => reject(transaction.error ?? new Error("导入历史对话失败。"));
+    transaction.oncomplete = () => { written.forEach(upsertSearchIndexEntry); resolve({ imported, skipped }); };
+    transaction.onerror = () => { invalidateSearchIndexCache(); reject(transaction.error ?? new Error("导入历史对话失败。")); };
+    transaction.onabort = () => { invalidateSearchIndexCache(); reject(transaction.error ?? new Error("导入历史对话已中止。")); };
   });
+}
+
+function normalizeImportedConversation(value: unknown): ConversationRecord | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Partial<ConversationRecord>;
+  if (typeof raw.id !== "string" || !raw.id.trim() || !Array.isArray(raw.messages)) return null;
+  const messages = raw.messages.map((message, index) => normalizeImportedMessage(message, `${raw.id}-${index}`)).filter((message): message is HistoryMessage => Boolean(message));
+  if (!messages.length) return null;
+  const now = Date.now();
+  return {
+    ...(raw as ConversationRecord),
+    id: raw.id,
+    revision: Number.isFinite(raw.revision) ? Number(raw.revision) : 0,
+    createdAt: Number.isFinite(raw.createdAt) ? Number(raw.createdAt) : now,
+    updatedAt: Number.isFinite(raw.updatedAt) ? Number(raw.updatedAt) : now,
+    title: typeof raw.title === "string" && raw.title.trim() ? raw.title : "未命名对话",
+    baseConversationText: typeof raw.baseConversationText === "string" ? raw.baseConversationText : "",
+    contextLabel: typeof raw.contextLabel === "string" ? raw.contextLabel : "",
+    contextPrivacy: typeof raw.contextPrivacy === "string" ? raw.contextPrivacy : "本地记录",
+    messages
+  };
+}
+
+function normalizeImportedMessage(value: unknown, fallbackId: string): HistoryMessage | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Partial<HistoryMessage>;
+  if (!(["user", "assistant"] as const).includes(raw.role as "user" | "assistant") || typeof raw.content !== "string") return null;
+  const actions = ["explain", "summarize", "translate", "expand", "condense", "custom"] as const;
+  const triggers = ["selection", "floatingButton", "pageAction", "followUp", "shortcut", "toolbar"] as const;
+  const statuses = ["streaming", "done", "error", "stopped"] as const;
+  return {
+    ...(raw as HistoryMessage),
+    id: typeof raw.id === "string" && raw.id ? raw.id : fallbackId,
+    createdAt: Number.isFinite(raw.createdAt) ? Number(raw.createdAt) : Date.now(),
+    role: raw.role === "user" ? "user" : "assistant",
+    content: raw.content,
+    action: actions.includes(raw.action as typeof actions[number]) ? raw.action! : "custom",
+    triggerSource: triggers.includes(raw.triggerSource as typeof triggers[number]) ? raw.triggerSource! : "shortcut",
+    status: statuses.includes(raw.status as typeof statuses[number]) ? raw.status! : "done",
+    sourceText: typeof raw.sourceText === "string" ? raw.sourceText : ""
+  };
 }
 
 function createConversationId(): string {

@@ -1148,7 +1148,15 @@ async function collectLocalFolderResults(
     const extension = getFileExtension(name);
     const relativePath = [...relativePathParts, name].join("/");
 
-    if (extension === ".url" || extension === ".webloc") {
+    const isShortcut = extension === ".url" || extension === ".webloc";
+    if (!isShortcut && !LOCAL_FILE_EXTENSION_SET.has(extension)) {
+      continue;
+    }
+
+    state.count += 1;
+    indexProgress.value = state.count;
+
+    if (isShortcut) {
       const shortcut = await buildUrlShortcutResult(handle, name, relativePath);
 
       if (shortcut) {
@@ -1158,12 +1166,6 @@ async function collectLocalFolderResults(
       continue;
     }
 
-    if (!LOCAL_FILE_EXTENSION_SET.has(extension)) {
-      continue;
-    }
-
-    state.count += 1;
-    indexProgress.value = state.count;
     results.push(await buildLocalFileResult(handle, name, relativePath, relativePathParts, extension));
     if (state.count % 25 === 0) {
       await new Promise((resolve) => window.setTimeout(resolve, 0));

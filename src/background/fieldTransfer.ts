@@ -24,7 +24,10 @@ export function registerFieldTransfer(): void {
       if (sender.id !== chrome.runtime.id) throw new Error("来源无效");
       const action = message.type.slice(15), data = message.payload || {};
       const state: TransferState = (await chrome.storage.session.get(TRANSFER_KEY))[TRANSFER_KEY] || emptyTransfer();
-      const mappings: FieldMapping[] = (await chrome.storage.local.get(MAPPINGS_KEY))[MAPPINGS_KEY] || [];
+      const storedMappings = (await chrome.storage.local.get(MAPPINGS_KEY))[MAPPINGS_KEY];
+      const mappings: FieldMapping[] = Array.isArray(storedMappings)
+        ? storedMappings.filter((item): item is FieldMapping => Boolean(item && typeof item === "object" && typeof item.id === "string" && typeof item.name === "string" && Array.isArray(item.rows)))
+        : [];
       const save = () => chrome.storage.session.set({[TRANSFER_KEY]:state});
       if (action === "picked" || action === "cancelPick") {
         const pending = state.pending;
@@ -76,8 +79,8 @@ export function registerFieldTransfer(): void {
       } else if (action === "apply") {
         const preview = state.preview; if (!preview || preview.id !== data.id) throw new Error("请先预览本次回填");
         const previousBefores = state.cards.map(c => c.before);
-        state.preview = undefined; state.undo = undefined; await save();
         await send(preview.destination,"applyPage",{id:preview.id});
+        state.preview = undefined; state.undo = undefined;
         state.undo = {id:preview.id,destination:preview.destination,beforeValues:previousBefores}; state.status = "已回填，请在业务页面核对后自行提交";
         state.cards.forEach((c,i)=>{c.before = preview.rows[i].after;});
       } else if (action === "undo") {

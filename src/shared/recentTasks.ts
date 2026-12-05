@@ -19,7 +19,11 @@ export async function readRecentTasks(): Promise<RecentTask[]> {
     .get(RECENT_TASKS_KEY)
     .catch((): Record<string, unknown> => ({}));
   const tasks = result[RECENT_TASKS_KEY];
-  return Array.isArray(tasks) ? (tasks as RecentTask[]) : [];
+  if (!Array.isArray(tasks)) return [];
+  const actions = new Set<SelectionAction>(["explain", "summarize", "translate", "expand", "condense", "custom"]);
+  return tasks.filter((item): item is RecentTask => Boolean(item && typeof item === "object" &&
+    typeof item.id === "string" && actions.has(item.action) && typeof item.title === "string" &&
+    typeof item.sourceText === "string" && Number.isFinite(item.createdAt)));
 }
 
 export async function addRecentTask(input: Omit<RecentTask, "id" | "createdAt">): Promise<void> {

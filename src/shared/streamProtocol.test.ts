@@ -20,4 +20,13 @@ describe("parseYunaiProtocolPayload", () => {
     expect(() => parseYunaiProtocolPayload('{"error":{"error_msg":"image data:image/png;base64,aGVsbG8= invalid"}}'))
       .toThrow("AI 服务返回错误：image [图片数据已省略] invalid");
   });
+
+  it("bounds recursive payloads and oversized chunks", () => {
+    let value: Record<string, unknown> = { content: "正文" };
+    for (let index = 0; index < 40; index += 1) value = { data: value };
+    expect(parseYunaiProtocolPayload(JSON.stringify(value))).toEqual({ type: "ignore" });
+    const content = "x".repeat(1_000_010);
+    const parsed = parseYunaiProtocolPayload(JSON.stringify({ content }));
+    expect(parsed.type === "content" ? parsed.content : "").toHaveLength(1_000_000);
+  });
 });

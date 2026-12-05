@@ -996,7 +996,7 @@ async function runScheduledBuiltInSkill(taskId: string): Promise<void> {
     return;
   }
 
-  const tab = await findBuiltInSkillTargetTab(task);
+  const tab = await findBuiltInSkillTargetTab(task, skill);
   const currentSettings = await getSettings();
   if (tab?.url && /^https?:\/\//i.test(tab.url) && isDomainExcluded(new URL(tab.url).hostname, currentSettings.excludedDomains)) {
     await chrome.alarms.clear(getBuiltInSkillAlarmName(taskId));
@@ -1022,11 +1022,11 @@ async function runScheduledBuiltInSkill(taskId: string): Promise<void> {
   if (!enabled) await chrome.alarms.clear(getBuiltInSkillAlarmName(taskId));
 }
 
-async function findBuiltInSkillTargetTab(task: BuiltInSkillTask): Promise<chrome.tabs.Tab | undefined> {
+async function findBuiltInSkillTargetTab(task: BuiltInSkillTask, skill: BuiltInSkillDefinition): Promise<chrome.tabs.Tab | undefined> {
   const remembered = await chrome.tabs.get(task.tabId).catch(() => undefined);
-  if (remembered?.url && getOrigin(remembered.url) === task.origin) return remembered;
+  if (remembered?.url && getOrigin(remembered.url) === task.origin && isSkillUrlAllowed(skill, remembered.url)) return remembered;
   const tabs = await chrome.tabs.query({});
-  return tabs.find((tab) => tab.url && getOrigin(tab.url) === task.origin);
+  return tabs.find((tab) => tab.url && getOrigin(tab.url) === task.origin && isSkillUrlAllowed(skill, tab.url));
 }
 
 async function restoreBuiltInSkillAlarms(): Promise<void> {
@@ -1046,7 +1046,11 @@ async function createBuiltInSkillAlarm(task: BuiltInSkillTask, replace = false):
 async function readBuiltInSkillTasks(): Promise<BuiltInSkillTask[]> {
   const stored = await chrome.storage.local.get(SKILL_TASKS_KEY);
   const tasks = stored[SKILL_TASKS_KEY];
-  return Array.isArray(tasks) ? (tasks as BuiltInSkillTask[]) : [];
+  return Array.isArray(tasks)
+    ? tasks.filter((item): item is BuiltInSkillTask => Boolean(item && typeof item === "object" &&
+      typeof item.id === "string" && typeof item.skillId === "string" && typeof item.origin === "string" &&
+      Number.isInteger(item.tabId) && Number.isFinite(item.intervalMinutes) && typeof item.enabled === "boolean"))
+    : [];
 }
 
 async function writeBuiltInSkillTasks(tasks: BuiltInSkillTask[]): Promise<void> {
@@ -1062,7 +1066,9 @@ function clampSkillInterval(skill: BuiltInSkillDefinition, interval?: number): n
   const schedule = skill.schedule;
   if (!schedule) return 1;
   const candidate = Number.isFinite(interval) ? Number(interval) : schedule.defaultIntervalMinutes;
-  return Math.min(schedule.maxIntervalMinutes, Math.max(schedule.minIntervalMinutes, candidate));
+  const min = Math.min(schedule.minIntervalMinutes, schedule.maxIntervalMinutes);
+  const max = Math.max(schedule.minIntervalMinutes, schedule.maxIntervalMinutes);
+  return Math.min(max, Math.max(min, candidate));
 }
 
 function skillResponse(

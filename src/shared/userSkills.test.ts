@@ -76,4 +76,9 @@ describe("user skills", () => {
     expect(() => parseUserSkillSource(VALID_SOURCE.replace('["https://*.example.com/*"]', "[]"), "bad.js", "skills"))
       .toThrow("至少需要一个 allowedMatches");
   });
+
+  it("rejects inverted schedule bounds", () => {
+    const source = VALID_SOURCE.replace(/"minIntervalMinutes": 1,\s*"maxIntervalMinutes": 60/u, '"minIntervalMinutes": 60,\n   "maxIntervalMinutes": 1');
+    expect(() => parseUserSkillSource(source, "bad.js", "skills")).toThrow("调度区间顺序无效");
+  });
 });

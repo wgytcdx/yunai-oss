@@ -153,10 +153,14 @@ export function validateConfigSnapshot(value: unknown): { ok: boolean; error?: s
     return { ok: false, error: `备份版本不受支持（文件版本 ${String(value.version)}）。` };
   }
   if (!isRecord(value.data)) return { ok: false, error: "备份缺少配置内容。" };
-  const sections = Object.keys(value.data);
+  const data = value.data;
+  const sections = Object.keys(data);
   if (!sections.length) return { ok: false, error: "备份没有任何配置项。" };
   if (sections.some((id) => !CONFIG_SECTIONS.some((section) => section.id === id))) {
     return { ok: false, error: "备份包含无法识别的配置分区。" };
+  }
+  if (sections.some((id) => !isRecord(data[id]))) {
+    return { ok: false, error: "备份配置分区格式无效。" };
   }
   return { ok: true };
 }

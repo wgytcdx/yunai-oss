@@ -3,6 +3,8 @@ import { buildDshPromptRequest, normalizeDshEndpoint, parseDshSseBlock } from ".
 import { normalizeDshInteraction } from "../shared/dshInteraction";
 import type { AIStreamPortMessage, AIStreamRequestMessage, YunaiSettings } from "../shared/types";
 
+const MAX_DSH_RESPONSE_CHARS = 1_000_000;
+
 export async function streamDshResponse(
   settings: YunaiSettings,
   payload: AIStreamRequestMessage,
@@ -45,11 +47,16 @@ export async function streamDshResponse(
       } else if (parsed.event === "thinking_done") {
         emit({ type: "thinkingDone" });
       } else if (parsed.event === "delta" && typeof data?.text === "string") {
-        responseText += data.text;
-        emit({ type: "chunk", content: data.text });
+        const remaining = MAX_DSH_RESPONSE_CHARS - responseText.length;
+        if (remaining <= 0) throw new Error("DSH 回复超过 100 万字符上限。");
+        const chunk = data.text.slice(0, remaining);
+        responseText += chunk;
+        emit({ type: "chunk", content: chunk });
+        if (chunk.length < data.text.length) throw new Error("DSH 回复超过 100 万字符上限。");
       } else if (parsed.event === "replace" && typeof data?.text === "string") {
-        responseText = data.text;
-        emit({ type: "replace", content: data.text });
+        responseText = data.text.slice(0, MAX_DSH_RESPONSE_CHARS);
+        emit({ type: "replace", content: responseText });
+        if (responseText.length < data.text.length) throw new Error("DSH 回复超过 100 万字符上限。");
       } else if (parsed.event === "tool" && data) {
         emit({ type: "tool", tool: {
           callId: typeof data.callId === "string" ? data.callId : undefined,

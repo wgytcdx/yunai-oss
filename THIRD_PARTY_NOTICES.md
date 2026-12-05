@@ -9,7 +9,7 @@
 | `vue` | `^3.4.38` | MIT | Popup、SidePanel、Options 与网页工具工作台界面渲染（`package.json`） |
 | `markdown-it`（含子依赖） | `^15.0.3` | MIT / BSD-2-Clause | 对话流式 Markdown 解析与安全渲染；完整版权声明见 [`public/licenses/markdown.txt`](./public/licenses/markdown.txt) |
 | `lucide-vue-next` | `^0.468.0` | ISC | 扩展设置页、弹窗、侧栏与工作台矢量图标组件（`package.json`） |
-| `pdfjs-dist` | `^5.7.284` | Apache-2.0 | 本地 PDF 文档正文解析与上下文提取（`package.json`） |
+| `pdfjs-dist` | `6.5.438` | Apache-2.0 | 本地 PDF 文档正文解析与上下文提取（`package.json`） |
 | `mammoth` | `^1.12.0` | BSD-2-Clause | 本地 `.docx` 文档正文提取（`package.json`） |
 | `jszip` | `^3.10.1` | MIT（双许可中选用 MIT） | 上游采用 `MIT OR GPL-3.0-or-later` 双许可，**本项目明确选用 MIT 许可证条款**用于本地文档包解析与扩展 ZIP 打包 |
 | `tesseract.js` | `^7.0.0` | Apache-2.0 | 浏览器端本地截图文字识别调度器（`package.json`） |

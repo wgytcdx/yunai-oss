@@ -5,7 +5,10 @@ export function isDomainExcluded(hostname: string, excludedDomains: string[]): b
 }
 
 export function normalizeExcludedDomains(domains?: string[]): string[] {
-  return [...new Set((domains ?? []).map(normalizeExcludedDomain).filter(Boolean))];
+  return [...new Set((Array.isArray(domains) ? domains : [])
+    .filter((value): value is string => typeof value === "string")
+    .map(normalizeExcludedDomain)
+    .filter(Boolean))];
 }
 
 export function normalizeExcludedDomain(value: string): string {

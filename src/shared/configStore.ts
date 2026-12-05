@@ -54,7 +54,9 @@ export function createChromeConfigAdapter(): ConfigStorageAdapter {
       const next = { ...values };
       if (YUNAI_SETTINGS_KEY in next && next[YUNAI_SETTINGS_KEY] && isTrustedExtensionRuntime()) {
         const merged = mergeSettings(next[YUNAI_SETTINGS_KEY] as Parameters<typeof mergeSettings>[0]);
-        await writeServiceSecrets(extractSecretsFromSettings(merged));
+        if (!await writeServiceSecrets(extractSecretsFromSettings(merged))) {
+          throw new Error("凭据保险箱暂不可用，未保存配置，请重试。");
+        }
         next[YUNAI_SETTINGS_KEY] = stripSecretsFromSettings(merged);
       }
       await chrome.storage.local.set(next);

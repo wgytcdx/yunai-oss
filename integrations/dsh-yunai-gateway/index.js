@@ -50,6 +50,7 @@ export function apply(ctx, config = {}) {
   const browserBridge = createBrowserBridge(ctx, config);
   const sessions = new Map();
   const streams = new Map(); // sessionId -> Set<send>
+  const activePrompts = new Set();
   const pendingQuestions = new Map(); // `${sessionId}:${callId}` -> { resolve, reject }
   const pendingApprovals = new Map(); // `${sessionId}:${callId}` -> { resolve, reject }
   const lastQuestionCallIds = new Map(); // sessionId -> ask_user_question tool callId
@@ -219,6 +220,12 @@ export function apply(ctx, config = {}) {
       }
       catch (error) { sendJson(res, 500, { ok: false, error: String(error.message || error) }); return; }
 
+      if (activePrompts.has(sessionId)) {
+        sendJson(res, 409, { ok: false, error: "当前 DSH 会话已有进行中的请求，请等待完成后再试。" });
+        return;
+      }
+      activePrompts.add(sessionId);
+
       req.socket?.setNoDelay?.(true);
       const send = (event, data) => {
         if (!res.writableEnded) {
@@ -228,7 +235,11 @@ export function apply(ctx, config = {}) {
       };
       let closeBrowser;
       try { closeBrowser = browserBridge.open(sessionId, body.browserClientId, req.headers.origin || "", send); }
-      catch (error) { sendJson(res, 409, { ok: false, error: String(error.message || error) }); return; }
+      catch (error) {
+        activePrompts.delete(sessionId);
+        sendJson(res, 409, { ok: false, error: String(error.message || error) });
+        return;
+      }
 
       res.writeHead(200, {
         "Content-Type": "text/event-stream; charset=utf-8",
@@ -249,6 +260,7 @@ export function apply(ctx, config = {}) {
       let committedText = "";
       let currentBubbleText = "";
       let thinkingDoneSent = false;
+      let cancelRequested = false;
 
       const emitThinkingDone = () => {
         if (thinkingDoneSent) return;
@@ -270,12 +282,17 @@ export function apply(ctx, config = {}) {
       };
 
       const heartbeat = setInterval(() => send("heartbeat", {}), 15000);
-      const cleanup = () => {
+      const cleanup = (reason = "disconnect") => {
         if (closed) return;
         closed = true;
         clearInterval(heartbeat);
         if (timer) clearTimeout(timer);
         lastQuestionCallIds.delete(sessionId);
+        activePrompts.delete(sessionId);
+        if (reason !== "complete" && !cancelRequested && typeof ctx.sessionController.cancel === "function") {
+          cancelRequested = true;
+          void ctx.sessionController.cancel({ sessionId }).catch(() => undefined);
+        }
         closeBrowser();
         disposeLiveStream?.();
         dispose?.();
@@ -424,13 +441,13 @@ export function apply(ctx, config = {}) {
         }
         if (event.type === "turn/end") {
           send("done", { stopReason: event.data?.reason?.kind ?? "end" });
-          cleanup();
+          cleanup("complete");
           if (!res.writableEnded) res.end();
         }
       }, { global: true });
       timer = setTimeout(() => {
         send("error", { message: `已达到 DSH 网关配置的等待上限（${timeoutMs} 毫秒）。` });
-        cleanup();
+        cleanup("timeout");
         if (!res.writableEnded) res.end();
       }, timeoutMs);
       res.on("close", cleanup);
@@ -444,7 +461,7 @@ export function apply(ctx, config = {}) {
         }, new AbortController().signal);
       } catch (error) {
         send("error", { message: String(error.message || error) });
-        cleanup();
+        cleanup("error");
         if (!res.writableEnded) res.end();
       }
       return;

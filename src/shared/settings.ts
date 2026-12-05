@@ -303,8 +303,8 @@ export async function getSettings(): Promise<YunaiSettings> {
       rawStored?.dshService?.token
     );
     if (hasLegacyPlaintextInLocal) {
-      await writeServiceSecrets(extractSecretsFromSettings(local));
-      if (typeof chrome.storage.local.set === "function") {
+      const saved = await writeServiceSecrets(extractSecretsFromSettings(local));
+      if (saved && typeof chrome.storage.local.set === "function") {
         await chrome.storage.local.set({ [YUNAI_SETTINGS_KEY]: stripSecretsFromSettings(local) }).catch(() => undefined);
       }
     }
@@ -326,7 +326,8 @@ export async function saveSettings(settings: YunaiSettings): Promise<void> {
   const normalized = mergeSettings(settings);
   cacheAppearanceLocally(normalized.appearance);
   if (isTrustedExtensionRuntime()) {
-    await writeServiceSecrets(extractSecretsFromSettings(normalized));
+    const saved = await writeServiceSecrets(extractSecretsFromSettings(normalized));
+    if (!saved) throw new Error("凭据保险箱暂不可用，未保存设置，请重试。");
   }
 
   if (await isDesktopPaired()) {

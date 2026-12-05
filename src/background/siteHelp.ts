@@ -22,7 +22,10 @@ export function registerSiteHelp(): void {
         return;
       }
       if (!extension) throw new Error("请在网页工具中管理说明");
-      const entries = ((await chrome.storage.local.get(HELP_KEY))[HELP_KEY] || []) as SiteHelp[];
+      const storedEntries = (await chrome.storage.local.get(HELP_KEY))[HELP_KEY];
+      const entries: SiteHelp[] = Array.isArray(storedEntries)
+        ? storedEntries.flatMap((item: unknown) => { try { return [validateHelp(item)]; } catch { return []; } })
+        : [];
       if (action === "state") return { entries, draft: (await chrome.storage.session.get(HELP_DRAFT_KEY))[HELP_DRAFT_KEY] };
       if (action === "preview") {
         const tabId = Number(data.tabId), frames = await chrome.webNavigation.getAllFrames({tabId}) || [];

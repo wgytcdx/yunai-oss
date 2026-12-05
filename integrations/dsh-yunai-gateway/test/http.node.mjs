@@ -27,6 +27,48 @@ test("新建会话不会归档其他连接的会话", async () => {
   assert.deepEqual(archives, []);
 });
 
+test("同一会话拒绝并发请求，并在连接断开时取消后端任务", async () => {
+  let handler;
+  const cancelled = [];
+  apply({
+    effect(fn) { fn(); },
+    on() { return () => {}; },
+    get() {},
+    webServer: { register(route) { handler = route.handler; return () => {}; } },
+    sessionController: {
+      create: async () => ({ sessionId: "session-busy" }),
+      cancel: async ({ sessionId }) => { cancelled.push(sessionId); },
+      prompt: async () => new Promise(() => {})
+    }
+  }, { token: "test-only-token" });
+
+  const makeRequest = (body) => {
+    const req = Object.assign(new EventEmitter(), { method: "POST", url: "/yunai/prompt", headers: { authorization: "Bearer test-only-token" } });
+    const res = Object.assign(new EventEmitter(), {
+      statusCode: 0,
+      writableEnded: false,
+      setHeader() {},
+      writeHead(status) { this.statusCode = status; },
+      write() {},
+      end() { this.writableEnded = true; }
+    });
+    void handler(req, res);
+    req.emit("data", Buffer.from(JSON.stringify(body)));
+    req.emit("end");
+    return { req, res };
+  };
+
+  const first = makeRequest({ text: "第一个请求" });
+  await new Promise(resolve => setTimeout(resolve, 0));
+  const second = makeRequest({ sessionId: "session-busy", text: "第二个请求" });
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(second.res.statusCode, 409);
+
+  first.res.emit("close");
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.deepEqual(cancelled, ["session-busy"]);
+});
+
 test("HTTP prompt → SSE 工具请求 → browser/result → DSH 回复完成", async () => {
   const listeners = new Map();
   const effects = [];
