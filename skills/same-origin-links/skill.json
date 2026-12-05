@@ -1,0 +1,12 @@
+{
+  "id": "same-origin-links",
+  "name": "站内链接清单",
+  "description": "提取当前页面指向同一站点的链接，去重并下载本地清单。",
+  "aliases": ["提取站内链接", "内网链接清单"],
+  "naturalLanguageTriggers": ["整理当前页面站内链接", "导出站内链接"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

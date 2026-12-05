@@ -1,0 +1,21 @@
+{
+  "name": "dsh-yunai-gateway",
+  "version": "0.3.3",
+  "private": true,
+  "license": "MIT",
+  "description": "HTTP/SSE extension gateway bridging DSH Agent sessions and controlled browser page reading for yunai.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "node --test test/*.node.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

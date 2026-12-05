@@ -1,0 +1,12 @@
+{
+  "id": "copy-visible-text",
+  "name": "一键复制可见正文",
+  "description": "抓取主内容区可见文字（排除导航/页眉/页脚/脚本/按钮），复制到剪贴板并返回字符数。",
+  "aliases": ["复制正文", "复制可见文字"],
+  "naturalLanguageTriggers": ["复制当前页面可见正文", "提取并复制页面正文"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

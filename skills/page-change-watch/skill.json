@@ -1,0 +1,12 @@
+{
+  "id": "page-change-watch",
+  "name": "页面变化监视",
+  "description": "用 MutationObserver 监视主内容区文本变化，在顶部轻提示显示默认 30 秒内的变化次数，可手动停止。",
+  "aliases": ["页面变化提醒", "监视页面改动"],
+  "naturalLanguageTriggers": ["监视页面内容变化", "盯住页面文本改动并提示"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": true
+}

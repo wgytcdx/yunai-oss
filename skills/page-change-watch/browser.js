@@ -1,0 +1,47 @@
+(async () => {
+  if (typeof MutationObserver !== "function") return { ok: false, message: "当前浏览器不支持页面变化监视。" };
+  document.querySelector("[data-yunai-change-watch]")?.remove();
+  window.__yunaiChangeWatch?.observer?.disconnect();
+  clearInterval(window.__yunaiChangeWatch?.ticker);
+  clearTimeout(window.__yunaiChangeWatch?.timer);
+  const root = document.querySelector("main, article, [role='main']") || document.body;
+  if (!root) return { ok: false, message: "当前页面没有可监视的内容区。" };
+  const totalSeconds = 30;
+  let count = 0;
+  const host = document.createElement("div");
+  host.dataset.yunaiChangeWatch = "true";
+  host.style.cssText = "all:initial;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647";
+  const shadow = host.attachShadow({ mode: "closed" });
+  const style = document.createElement("style");
+  style.textContent = `:host{all:initial;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647}.pill{background:#182230;color:#fff;font:13px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px #0004;display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums}button{border:0;border-radius:6px;padding:2px 8px;cursor:pointer;background:#3e5ce6;color:#fff;font:inherit}`;
+  const pill = document.createElement("div");
+  pill.className = "pill";
+  const label = document.createElement("span");
+  const stop = document.createElement("button");
+  stop.type = "button";
+  stop.textContent = "停止";
+  pill.append(label, stop);
+  shadow.append(style, pill);
+  document.documentElement.append(host);
+  const render = (left) => { label.textContent = `页面变化监视中：${count} 次｜剩余 ${left}s`; };
+  render(totalSeconds);
+  const finish = (message) => {
+    observer.disconnect();
+    clearInterval(ticker);
+    clearTimeout(timer);
+    host.remove();
+    window.__yunaiChangeWatch = undefined;
+    return message;
+  };
+  const observer = new MutationObserver((mutations) => {
+    count += mutations.length;
+    render(Math.max(0, totalSeconds - Math.round((Date.now() - startedAt) / 1000)));
+  });
+  observer.observe(root, { childList: true, characterData: true, subtree: true });
+  const startedAt = Date.now();
+  const ticker = setInterval(() => { render(Math.max(0, totalSeconds - Math.round((Date.now() - startedAt) / 1000))); }, 1000);
+  const timer = setTimeout(() => { finish(); }, totalSeconds * 1000);
+  stop.addEventListener("click", () => { finish(); });
+  window.__yunaiChangeWatch = { observer, timer, ticker };
+  return { ok: true, message: `已开始监视页面变化，默认 ${totalSeconds} 秒后自动结束，可点击顶部提示中的“停止”提前结束。` };
+})();

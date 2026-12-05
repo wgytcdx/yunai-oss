@@ -1,0 +1,12 @@
+{
+  "id": "batch-create-branches",
+  "name": "批量创建分支",
+  "description": "按配置遍历多个内网仓库和多个分支，通过用户填写的同源 fetch 批量创建。",
+  "aliases": ["批量建分支", "创建多个分支"],
+  "naturalLanguageTriggers": ["批量创建开发分支", "给多个仓库创建分支"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": true
+}

@@ -1,0 +1,1178 @@
+:host {
+      font-family: var(--yunai-font-sans);
+    }
+
+    .yunai-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      pointer-events: none;
+      font-family: var(--yunai-font-sans);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    .yunai-icon-button {
+      position: fixed;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+      pointer-events: auto;
+      padding: 0;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .yunai-icon-button:hover {
+      transform: translateY(-1px);
+    }
+
+    .yunai-icon-button.is-dragging {
+      cursor: grabbing;
+      transform: none;
+      transition: none;
+    }
+
+    .yunai-icon-button.is-snapping {
+      transition: left 180ms ease, right 180ms ease, top 180ms ease;
+    }
+
+    .yunai-icon-button img {
+      display: block;
+      width: 116%;
+      height: 116%;
+      border-radius: 999px;
+    }
+
+    .yunai-selection-button {
+      width: 34px;
+      height: 34px;
+    }
+
+    .yunai-floating-button {
+      width: 40px;
+      height: 40px;
+    }
+
+    .yunai-icon-button.is-visible,
+    .yunai-panel.is-open {
+      display: flex;
+    }
+
+    .yunai-panel {
+      position: fixed;
+      display: none;
+      pointer-events: auto;
+      overflow: hidden;
+      color: var(--yunai-text);
+    }
+
+    .yunai-panel.is-floating {
+      width: min(560px, calc(100vw - 32px));
+      height: auto;
+      min-height: 0;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100svh - 32px);
+      max-height: calc(100dvh - 32px);
+      border: 1px solid var(--yunai-border);
+      border-radius: var(--yunai-radius-card);
+      background: var(--yunai-surface);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28), 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .yunai-panel.is-side {
+      top: 0;
+      right: 0;
+      width: min(408px, calc(100vw - 18px));
+      height: 100vh;
+      background: var(--yunai-surface);
+      border-left: 1px solid var(--yunai-border);
+      box-shadow: -20px 0 52px rgba(0, 0, 0, 0.24);
+    }
+
+    .yunai-panel-inner {
+      display: flex;
+      width: 100%;
+      height: auto;
+      max-height: inherit;
+      min-height: 0;
+      flex-direction: column;
+    }
+
+    .yunai-panel.is-floating.is-result-view {
+      height: auto;
+      max-height: min(720px, calc(100vh - 24px));
+      max-height: min(720px, calc(100svh - 24px));
+      max-height: min(720px, calc(100dvh - 24px));
+    }
+
+    .yunai-panel.is-floating.is-result-view .yunai-panel-inner {
+      height: auto;
+      max-height: inherit;
+    }
+
+    .yunai-header {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 11px;
+      border-bottom: 1px solid var(--yunai-border-subtle);
+      background: var(--yunai-surface);
+    }
+
+    .yunai-panel.is-floating .yunai-header {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .yunai-panel.is-floating.is-dragging .yunai-header {
+      cursor: grabbing;
+    }
+
+    .yunai-panel.is-side .yunai-header {
+      border-bottom: 1px solid var(--yunai-border-subtle);
+      background: var(--yunai-surface);
+      color: var(--yunai-text);
+      padding: 14px 18px 12px;
+    }
+
+    .yunai-brand {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .yunai-brand img,
+    .yunai-panel-emblem {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+
+    .yunai-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--yunai-text);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .yunai-panel.is-side .yunai-title {
+      color: var(--yunai-text);
+    }
+
+    .yunai-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .yunai-theme-toggle,
+    .yunai-new-chat {
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--yunai-border);
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-soft);
+      color: var(--yunai-text-secondary);
+      cursor: pointer;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .yunai-theme-toggle {
+      display: inline-flex;
+    }
+
+    .yunai-new-chat {
+      display: none;
+    }
+
+    .yunai-new-chat.is-visible {
+      display: inline-flex;
+    }
+
+    .yunai-theme-toggle:hover,
+    .yunai-theme-toggle[aria-expanded="true"],
+    .yunai-new-chat:hover {
+      border-color: var(--yunai-primary-border);
+      background: var(--yunai-primary-soft);
+      color: var(--yunai-primary);
+    }
+
+    .yunai-theme-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--yunai-border-subtle);
+      background: var(--yunai-soft);
+    }
+
+    .yunai-theme-drawer.is-open {
+      display: flex;
+    }
+
+    .yunai-theme-drawer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--yunai-muted);
+    }
+
+    .yunai-theme-drawer-row .yunai-seg button,
+    .yunai-theme-drawer-row .yunai-mode-switch button {
+      min-height: 26px;
+      padding: 3px 9px;
+      font-size: 12px;
+    }
+
+    .yunai-close {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 9px;
+      background: var(--yunai-soft);
+      color: var(--yunai-muted);
+      cursor: pointer;
+      padding: 0;
+      transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .yunai-close:hover {
+      background: var(--yunai-surface-elevated);
+      color: var(--yunai-text);
+    }
+
+    .yunai-close svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+    }
+
+    .yunai-panel.is-side .yunai-close {
+      background: var(--yunai-soft);
+      color: var(--yunai-muted);
+    }
+
+    .yunai-body {
+      display: flex;
+      min-height: 0;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      padding: 15px 18px 18px;
+      overflow: auto;
+      background: var(--yunai-surface);
+    }
+
+    .yunai-panel.is-floating .yunai-body {
+      max-height: calc(100vh - 92px);
+      max-height: calc(100dvh - 92px);
+    }
+
+    .yunai-panel.is-floating.is-result-view .yunai-body {
+      height: 100%;
+      max-height: none;
+      overflow: hidden;
+    }
+
+    .yunai-panel.is-side .yunai-body {
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      padding: 16px 18px 20px;
+      box-shadow: none;
+    }
+
+    .yunai-selection {
+      border: 1px solid var(--yunai-border-subtle);
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-soft);
+      padding: 10px 12px;
+      color: var(--yunai-text-body);
+      font-size: 13.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .yunai-selection-text {
+      display: block;
+      max-height: 72px;
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+
+    .yunai-selection.has-files {
+      display: flex;
+      max-height: 104px;
+      gap: 8px;
+      overflow-x: auto;
+      background: var(--yunai-surface);
+      padding: 8px;
+    }
+
+    .yunai-context-file {
+      display: grid;
+      min-width: 170px;
+      max-width: 230px;
+      grid-template-columns: 32px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--yunai-border);
+      border-radius: 10px;
+      background: var(--yunai-soft);
+      padding: 8px;
+    }
+
+    .yunai-context-file-icon {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--yunai-danger-bg);
+      color: var(--yunai-danger);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .yunai-context-file-copy {
+      min-width: 0;
+    }
+
+    .yunai-context-file-copy strong,
+    .yunai-context-file-copy small {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .yunai-context-file-copy strong {
+      color: var(--yunai-text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .yunai-context-file-copy small {
+      margin-top: 2px;
+      color: var(--yunai-muted);
+      font-size: 12px;
+    }
+
+    .yunai-context-bar {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--yunai-border-subtle);
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-soft);
+      padding: 8px 11px;
+      color: var(--yunai-text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .yunai-context-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .yunai-context-privacy {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: var(--yunai-success-bg);
+      color: var(--yunai-success);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+    }
+
+    .yunai-history-notice {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--yunai-primary-border);
+      border-radius: 8px;
+      background: var(--yunai-primary-soft);
+      color: var(--yunai-primary);
+      font-size: 12px;
+      padding: 7px 10px;
+    }
+
+    .yunai-history-notice.is-visible {
+      display: flex;
+    }
+
+    .yunai-history-notice.is-error {
+      border-color: var(--yunai-danger-border);
+      background: var(--yunai-danger-bg);
+      color: var(--yunai-danger);
+    }
+
+    .yunai-history-retry {
+      display: none;
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .yunai-history-notice.is-error .yunai-history-retry {
+      display: inline;
+    }
+
+    .yunai-selection.is-empty {
+      display: none;
+    }
+
+    .yunai-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .yunai-quick-home {
+      display: none;
+      min-height: 0;
+      flex: 1;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .yunai-quick-home.is-visible {
+      display: flex;
+    }
+
+    .yunai-quick-question {
+      width: 100%;
+      min-height: 42px;
+      max-height: 132px;
+      box-sizing: border-box;
+      border: 1px solid var(--yunai-border);
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-soft);
+      color: var(--yunai-text);
+      font-size: 14px;
+      line-height: 1.45;
+      outline: none;
+      overflow: hidden;
+      padding: 10px 12px;
+      resize: none;
+    }
+
+    .yunai-quick-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .yunai-skill-input-wrap {
+      position: relative;
+      min-width: 0;
+    }
+
+    .yunai-skill-input-wrap > textarea {
+      width: 100%;
+    }
+
+    .yunai-skill-menu {
+      position: absolute;
+      z-index: 20;
+      display: none;
+      width: min(420px, 100%);
+      max-height: 260px;
+      overflow: auto;
+      box-sizing: border-box;
+      border: 1px solid var(--yunai-border);
+      border-radius: var(--yunai-radius-card);
+      background: var(--yunai-surface);
+      box-shadow: var(--yunai-shadow-card);
+      padding: 5px;
+    }
+
+    .yunai-skill-menu.is-visible {
+      display: block;
+    }
+
+    .yunai-quick-input-row .yunai-skill-menu {
+      top: calc(100% + 6px);
+      left: 0;
+    }
+
+    .yunai-footer .yunai-skill-menu {
+      right: 0;
+      bottom: calc(100% + 6px);
+    }
+
+    .yunai-skill-option {
+      display: flex;
+      width: 100%;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--yunai-text);
+      cursor: pointer;
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    .yunai-skill-option:hover,
+    .yunai-skill-option.is-active {
+      background: var(--yunai-primary-soft);
+      color: var(--yunai-primary);
+    }
+
+    .yunai-skill-option-copy {
+      min-width: 0;
+    }
+
+    .yunai-skill-option-name,
+    .yunai-skill-option-description {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .yunai-skill-option-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .yunai-skill-option-description {
+      margin-top: 2px;
+      color: var(--yunai-muted);
+      font-size: 12px;
+    }
+
+    .yunai-skill-option-source {
+      flex: 0 0 auto;
+      border-radius: var(--yunai-radius-tag);
+      background: var(--yunai-soft);
+      color: var(--yunai-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 8px;
+    }
+
+    .yunai-quick-question:focus {
+      border-color: var(--yunai-primary);
+      background: var(--yunai-surface);
+      box-shadow: var(--yunai-focus);
+    }
+
+    .yunai-quick-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .yunai-quick-message {
+      display: none;
+      border: 1px solid var(--yunai-warning-border);
+      border-radius: 10px;
+      background: var(--yunai-warning-bg);
+      color: var(--yunai-warning);
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 10px 12px;
+    }
+
+    .yunai-quick-message.is-visible {
+      display: block;
+    }
+
+    .yunai-quick-action {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--yunai-border);
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-soft);
+      color: var(--yunai-text);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 12px;
+      text-align: left;
+    }
+
+    .yunai-quick-action.primary {
+      border-color: var(--yunai-primary-border);
+      background: var(--yunai-primary-soft);
+      color: var(--yunai-primary);
+    }
+
+    .yunai-quick-action:hover:not(:disabled) {
+      border-color: var(--yunai-primary-border);
+      background: var(--yunai-surface-elevated);
+      color: var(--yunai-primary);
+    }
+
+    .yunai-quick-action:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+
+    .yunai-quick-submit {
+      display: inline-flex;
+      width: 46px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-primary-bg);
+      color: var(--yunai-primary-fg);
+      box-shadow: var(--yunai-glow);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .yunai-quick-submit svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+    }
+
+    .yunai-quick-submit:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+
+    .yunai-quick-footer {
+      display: flex;
+      margin-top: auto;
+      justify-content: center;
+      border-top: 1px solid var(--yunai-border-subtle);
+      padding-top: 8px;
+    }
+
+    .yunai-shortcut-settings {
+      border: 0;
+      background: transparent;
+      color: var(--yunai-primary);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 10px;
+    }
+
+    .yunai-shortcut-settings:hover {
+      color: var(--yunai-primary-hover);
+    }
+
+    .yunai-action {
+      min-height: 40px;
+      border: 1px solid var(--yunai-border);
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-soft);
+      color: var(--yunai-text);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .yunai-action:hover,
+    .yunai-action.is-active {
+      border-color: var(--yunai-primary-border);
+      background: var(--yunai-primary-soft);
+      color: var(--yunai-primary);
+    }
+
+    .yunai-result {
+      position: relative;
+      display: none;
+      min-height: 260px;
+      max-height: min(520px, calc(100dvh - 180px));
+      overflow: auto;
+      border: 0;
+      border-radius: 0;
+      background: var(--yunai-surface);
+      padding: 0 4px 2px;
+      color: var(--yunai-text);
+      font-size: 14px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .yunai-panel.is-result-view .yunai-result {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
+    }
+
+    .yunai-panel.is-floating.is-result-view .yunai-result {
+      min-height: 0;
+      max-height: none;
+      overflow: auto;
+    }
+
+    .yunai-result.is-visible {
+      display: block;
+    }
+
+    .yunai-scroll-latest {
+      display: none;
+      align-self: center;
+      border: 1px solid var(--yunai-primary-border);
+      border-radius: 999px;
+      background: var(--yunai-surface-elevated);
+      color: var(--yunai-primary);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+    }
+
+    .yunai-scroll-latest.is-visible {
+      display: inline-flex;
+    }
+
+    .yunai-result.is-loading:not(:has(.yunai-message-content.is-loading))[data-loading]:not([data-loading=""])::after {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: var(--yunai-primary-soft);
+      color: var(--yunai-primary);
+      content: attr(data-loading);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      animation: yunai-pulse 960ms ease-in-out infinite;
+    }
+
+    .yunai-result.is-stopped::after {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.1);
+      color: var(--yunai-muted);
+      content: attr(data-stopped);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+    }
+
+    .yunai-panel.is-side .yunai-result {
+      flex: 1;
+      max-height: none;
+      border: 0;
+      padding: 8px 4px;
+    }
+
+    .yunai-message {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+
+    .yunai-message.assistant {
+      justify-content: flex-start;
+    }
+
+    .yunai-message.user {
+      justify-content: flex-end;
+    }
+
+    .yunai-message-main {
+      max-width: min(92%, 460px);
+      min-width: 0;
+    }
+
+    .yunai-message.assistant .yunai-message-main {
+      flex: 1 1 auto;
+      max-width: 100%;
+    }
+
+    .yunai-message.user .yunai-message-main {
+      text-align: right;
+    }
+
+    .yunai-message-content {
+      max-width: 100%;
+      border-radius: var(--yunai-radius-card, 12px);
+      background: var(--yunai-soft);
+      color: var(--yunai-text-secondary);
+      font-size: 14px;
+      line-height: 1.68;
+      padding: 10px 13px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .yunai-message.assistant .yunai-message-content {
+      background: transparent;
+      padding: 0;
+    }
+
+    .yunai-message.user .yunai-message-content {
+      display: inline-block;
+      text-align: left;
+      background: var(--yunai-primary-soft);
+      color: var(--yunai-text);
+      white-space: pre-wrap;
+    }
+
+    .yunai-message-content.is-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--yunai-primary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .yunai-reply-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .yunai-message time:not([hidden]) {
+      display: block;
+      margin-top: 6px;
+      color: var(--yunai-muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .yunai-reply-action {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--yunai-muted);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .yunai-reply-action:hover,
+    .yunai-reply-action.is-active,
+    .yunai-reply-action.is-copied {
+      background: var(--yunai-soft);
+      color: var(--yunai-primary);
+    }
+
+    .yunai-reply-action.is-failed {
+      background: var(--yunai-danger-bg);
+      color: var(--yunai-danger);
+    }
+
+    .yunai-reply-action svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+    }
+
+    .yunai-error {
+      color: var(--yunai-danger);
+    }
+
+    @keyframes yunai-pulse {
+      0%, 100% {
+        opacity: 0.48;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+
+    .yunai-footer {
+      display: none;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .yunai-footer.is-visible {
+      display: grid;
+    }
+
+    .yunai-question {
+      min-width: 0;
+      min-height: 42px;
+      max-height: 132px;
+      box-sizing: border-box;
+      border: 1px solid var(--yunai-border);
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-soft);
+      padding: 10px 12px;
+      color: var(--yunai-text);
+      font-size: 14px;
+      line-height: 1.45;
+      outline: none;
+      overflow: hidden;
+      resize: none;
+    }
+
+    .yunai-panel.is-side .yunai-question {
+      min-height: 46px;
+      border: 1px solid var(--yunai-border);
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-soft);
+      font-size: 14px;
+    }
+
+    .yunai-question:focus {
+      border-color: var(--yunai-primary);
+      background: var(--yunai-surface);
+      box-shadow: var(--yunai-focus);
+    }
+
+    .yunai-tool {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--yunai-border);
+      border-radius: var(--yunai-radius-control);
+      background: var(--yunai-soft);
+      color: var(--yunai-text);
+      cursor: pointer;
+      padding: 0;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .yunai-tool svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+    }
+
+    .yunai-tool.primary {
+      border-color: transparent;
+      background: var(--yunai-primary-bg);
+      color: var(--yunai-primary-fg);
+      box-shadow: var(--yunai-glow);
+    }
+
+    .yunai-tool.primary.is-stopping {
+      border-color: transparent;
+      background: linear-gradient(135deg, #d92d20, #f97316);
+      color: #ffffff;
+    }
+
+    .yunai-panel.is-side .yunai-tool.primary {
+      border-color: transparent;
+      background: var(--yunai-primary-bg);
+      color: var(--yunai-primary-fg);
+    }
+
+    .yunai-screenshot-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483646;
+      display: none;
+      background: transparent;
+      pointer-events: none;
+      cursor: crosshair;
+      backdrop-filter: none;
+    }
+
+    .yunai-screenshot-overlay.is-visible {
+      display: block;
+      pointer-events: auto;
+    }
+
+    .yunai-screenshot-overlay.is-capturing-screen {
+      background: transparent;
+      backdrop-filter: none;
+    }
+
+    .yunai-screenshot-stage {
+      position: fixed;
+      inset: 0;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .yunai-screenshot-scan {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #67e8f9, #7c9cff, transparent);
+      box-shadow: 0 0 18px rgba(103, 232, 249, 0.9);
+      transform: translateY(0);
+      animation: yunai-scan 1.8s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .yunai-screenshot-overlay.is-selecting .yunai-screenshot-scan {
+      display: none;
+    }
+
+    .yunai-layer:has(.yunai-screenshot-overlay.is-capturing-screen) .yunai-icon-button,
+    .yunai-screenshot-overlay.is-capturing-screen .yunai-screenshot-scan,
+    .yunai-screenshot-overlay.is-capturing-screen .yunai-selection-rect,
+    .yunai-screenshot-overlay.is-capturing-screen .yunai-screenshot-status {
+      display: none !important;
+    }
+
+    .yunai-selection-rect {
+      position: fixed;
+      display: none;
+      border: 2px solid #7c9cff;
+      border-radius: 8px;
+      background: rgba(124, 156, 255, 0.08);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.78), 0 8px 24px rgba(49, 92, 241, 0.2);
+      pointer-events: none;
+    }
+
+    .yunai-selection-rect.is-visible {
+      display: block;
+    }
+
+    .yunai-screenshot-status {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: auto;
+      max-width: calc(100vw - 32px);
+      border: 1px solid var(--yunai-border);
+      border-radius: 999px;
+      background: var(--yunai-surface);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      color: var(--yunai-text-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 7px 8px 7px 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .yunai-screenshot-status span {
+      color: var(--yunai-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .yunai-screenshot-cancel {
+      border: 0;
+      border-radius: 999px;
+      background: var(--yunai-soft);
+      color: var(--yunai-text-secondary);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+    }
+
+    .yunai-screenshot-cancel:hover {
+      background: var(--yunai-surface-elevated);
+    }
+
+    .yunai-screenshot-overlay.is-error .yunai-screenshot-status {
+      color: var(--yunai-danger);
+    }
+
+    @keyframes yunai-scan {
+      0% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(min(620px, calc(100vh - 150px)));
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .yunai-quick-input-row {
+        grid-template-columns: 1fr;
+      }
+
+      .yunai-panel.is-side {
+        width: 100vw;
+      }
+
+      .yunai-panel.is-floating {
+        width: calc(100vw - 12px);
+        max-height: calc(100vh - 12px);
+        max-height: calc(100dvh - 12px);
+        border-radius: 12px;
+      }
+
+      .yunai-panel.is-floating.is-result-view {
+        height: calc(100vh - 12px);
+        height: calc(100dvh - 12px);
+        max-height: calc(100vh - 12px);
+        max-height: calc(100dvh - 12px);
+      }
+
+      .yunai-panel.is-floating.is-result-view .yunai-body {
+        padding: 8px 10px 10px;
+      }
+
+      .yunai-question,
+      .yunai-quick-question,
+      .yunai-quick-submit,
+      .yunai-quick-action {
+        width: 100%;
+      }
+    }
+
+  .yunai-request-summary { font-size: 12px; line-height: 1.6; color: var(--yunai-muted); margin: 0; }
+
+.yunai-skill-confirm { max-width: min(360px, 90vw); padding: 18px; border: 1px solid var(--yunai-border); border-radius: var(--yunai-radius-card); background: var(--yunai-surface); color: var(--yunai-text-secondary); }
+.yunai-skill-confirm p { margin: 0 0 14px; white-space: pre-line; line-height: 1.6; }
+.yunai-skill-confirm button { margin-right: 8px; padding: 6px 12px; border: 1px solid var(--yunai-border); border-radius: 8px; background: var(--yunai-soft); color: var(--yunai-text-secondary); cursor: pointer; }
+.yunai-skill-confirm::backdrop { background: rgb(0 0 0 / 45%); }

@@ -1,0 +1,70 @@
+{
+  "name": "yunai",
+  "version": "1.7.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "本地优先的 Chrome / Edge Manifest V3 网页智能助手扩展（划词六动作、浏览器侧栏、离线 Tesseract OCR、33+ 内置浏览器 Skill、网页工具工作台与多模型/DSH 协同）。",
+  "homepage": "https://github.com/wgytcdx/yunai-oss",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wgytcdx/yunai-oss.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wgytcdx/yunai-oss/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "ai-assistant",
+    "local-first",
+    "ocr",
+    "tesseract",
+    "browser-skills",
+    "vue3"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "generate-skills": "node scripts/generate-skills.mjs",
+    "pretype-check": "npm run generate-skills",
+    "type-check": "vue-tsc --noEmit",
+    "prebuild": "npm run generate-icons && npm run generate-skills",
+    "build": "vite build && npm run build:scripts && npm run build:skills",
+    "build:scripts": "node scripts/build-scripts.mjs",
+    "build:skills": "node scripts/copy-skills.mjs",
+    "test": "vitest run",
+    "check:manifest": "node scripts/check-manifest.mjs",
+    "check:size": "node scripts/check-build-size.mjs",
+    "check": "npm run type-check && npm run test && npm run test:gateway && npm run build && npm run check:manifest && npm run check:size",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:gateway": "npm test --prefix integrations/dsh-yunai-gateway",
+    "audit:public": "node scripts/audit-public-history.mjs",
+    "pack:zip": "node scripts/pack-extension.mjs",
+    "release:check": "node scripts/release-sync.mjs --check",
+    "release:sync": "node scripts/release-sync.mjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "jszip": "^3.10.1",
+    "lucide-vue-next": "^0.468.0",
+    "mammoth": "^1.12.0",
+    "markdown-it": "^15.0.3",
+    "pdfjs-dist": "^5.7.284",
+    "tesseract.js": "^7.0.0",
+    "vue": "^3.4.38"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/markdown-it": "^14.2.0",
+    "@vitejs/plugin-vue": "^5.1.4",
+    "esbuild": "^0.23.1",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2",
+    "vitest": "^2.1.9",
+    "vue-tsc": "^2.1.4"
+  }
+}

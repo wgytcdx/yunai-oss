@@ -1,0 +1,12 @@
+{
+  "id": "page-word-counter",
+  "name": "正文词数统计",
+  "description": "统计主内容区中文字符数、英文词数、段落数并按中文 300 字/分钟估算阅读时长。",
+  "aliases": ["正文词数", "页面字数统计"],
+  "naturalLanguageTriggers": ["统计正文中文字数和英文词数", "估算页面阅读时长"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

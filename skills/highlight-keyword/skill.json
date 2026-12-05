@@ -1,0 +1,12 @@
+{
+  "id": "highlight-keyword",
+  "name": "页面关键词高亮",
+  "description": "在当前页面高亮指定关键词，不改写原始正文。",
+  "aliases": ["高亮关键词", "查找关键词"],
+  "naturalLanguageTriggers": ["高亮页面关键词", "在页面标记关键词"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

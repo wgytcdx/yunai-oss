@@ -1,0 +1,22 @@
+{
+  "id": "qr-decode-selection",
+  "name": "选中链接解析",
+  "description": "解析选中的文本或链接并整理 URL；图片二维码仅在浏览器支持时尝试少量 data URL 图片，不保证识别。",
+  "aliases": [
+    "选区二维码识别",
+    "扫码文本清洗",
+    "二维码解析"
+  ],
+  "naturalLanguageTriggers": [
+    "解析选中的二维码内容",
+    "识别当前选区二维码"
+  ],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "requiresConfirmation": false
+}

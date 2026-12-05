@@ -1,0 +1,12 @@
+{
+  "id": "css-class-inventory",
+  "name": "CSS类名清单",
+  "description": "统计页面所有元素 class 出现频次，返回 Top N 类名清单。",
+  "aliases": ["类名统计", "样式类名盘点"],
+  "naturalLanguageTriggers": ["统计页面CSS类名使用频次", "列出页面类名清单"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

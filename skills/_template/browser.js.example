@@ -1,0 +1,8 @@
+(async () => {
+  try {
+    // 在这里实现一次性、可重复执行的页面操作。不要在脚本内部创建永久定时器。
+    return { ok: true, message: "执行成功。" };
+  } catch (error) {
+    return { ok: false, message: error instanceof Error ? error.message : String(error) };
+  }
+})();

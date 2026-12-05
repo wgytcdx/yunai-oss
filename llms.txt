@@ -1,0 +1,37 @@
+# Yunai / 芋艿 (v1.7.0) — LLM & Agent Context Index
+
+> Local-first, zero-telemetry Chrome / Edge Manifest V3 intelligent web assistant extension: selection actions, native SidePanel, offline WASM Tesseract OCR, 33 built-in `@Skill` browser automations, 5-in-1 page workbench, and pluggable AI channels (OpenAI / Anthropic / Gemini Direct API, DSH Agent SSE Gateway, or Custom HTTP Stream).
+
+## 1. Required Prerequisites (Minimum to Run)
+- **Browser**: Google Chrome or Microsoft Edge `>= 135` (Manifest V3, `sidePanel`, `offscreen`, `userScripts`).
+- **Build Runtime (for source builds)**: Node.js `>= 20.11` (Node.js 22 LTS recommended). End users can alternatively load the pre-built `yunai-v1.7.0-chrome-mv3.zip` from GitHub Releases without Node.js.
+- **At Least One AI Channel (or Local Demo Mode)**:
+  1. **Model API Direct (Out-of-the-Box Default, `serviceMode: "external"`)**: Standard OpenAI-compatible Chat Completions, Anthropic Messages, or Google Gemini SSE API.
+  2. **Optional DSH Agent (`serviceMode: "dsh"`)**: Connects to local/intranet DSH via the bundled zero-npm-dependency HTTP/SSE gateway (`integrations/dsh-yunai-gateway`), supporting real-time token streaming, interactive approval/question cards, and user-approved `yunai_read_page`.
+  3. **Optional Custom HTTP Stream (`serviceMode: "internal"`)**: Connects to a self-hosted enterprise POST streaming endpoint.
+  4. **Offline Demo Mode (`demoMode: true`)**: Zero network requests; exercises full UI flows locally.
+
+## 2. Core Entry Surfaces & Architecture
+- **`src/background/`**: MV3 Service Worker (`assets/background.js`) — AI stream multiplexer, IndexedDB `secretStore` credential vault, offscreen Tesseract OCR orchestrator, local folder/bookmark/history search, page monitor scheduler, and config auto-snapshot.
+- **`src/content/`**: Isolated Shadow DOM (`closed`) selection toolbar, floating/inline assistant panel, screenshot crop overlay, and `frameBridge` / `pageTools` content scripts.
+- **`src/popup/` (`popup.html`)**: 380px toolbar launcher — quick ask, local/bookmark/history search, file context attachment, conversation history, and theme toggle.
+- **`src/sidepanel/` (`sidepanel.html`)**: Native browser SidePanel — multi-turn streaming chat, multi-tab page reader, image vision attachment, and DSH interactive cards.
+- **`src/workbench/` (`tools.html`)**: 5-in-1 Web Page Workbench (`monitor` status watcher, `help` in-page tooltips, `incident` bug capture & HTML/MD report export, `inline` diff-based input rewriter, `transfer` cross-page form field mapper) + 19 capability modules (`IntranetPanel`).
+- **`src/options/` (`options.html`)**: 10-section settings center (3 theme templates `Antigravity | Codex | Claude` × `Light | Dark | System`, AI services, `@Skill` IDE & library, config backup/migration, static diagnostics).
+- **`skills/`**: 33 built-in declarative + JS browser skills invoked via `@skill-name` in chat (compiled by `scripts/generate-skills.mjs`).
+
+## 3. Essential Commands
+- `npm ci`: Install deterministic dependencies.
+- `npm run check`: Full verification gate (`type-check` + Vitest 78+ suites + `dsh-yunai-gateway` tests + Vite/esbuild production build + Manifest check + bundle size budget check).
+- `npm run release:check`: Verify 7-point version lockstep and run zero-plaintext salted SHA-256 public privacy audit (`scripts/audit-public-history.mjs --worktree-only`).
+- `npm run pack:zip`: Package `dist/` into deterministic `release-artifacts/yunai-v<version>-chrome-mv3.zip`.
+- `npm run release:sync`: **Mandatory Dual-Repo Release SOP** — pushes private dev repo (`yunai`) and incrementally syncs, audits, and pushes the read-only public OSS mirror (`../yunai-oss`).
+
+## 4. Key Documentation Map
+- [AGENTS.md](./AGENTS.md): **Mandatory Dual-Repo SOP** — NEVER edit `../yunai-oss` directly (blocked by `pre-commit` hook); always develop in `yunai` and run `npm run release:sync`.
+- [README.md](./README.md) / [README.en.md](./README.en.md): Bilingual overview, architecture diagram, prerequisites matrix, and 3-step quick start.
+- [docs/product-showcase.md](./docs/product-showcase.md): High-resolution `@2x` live visual showcase across themes and surfaces.
+- [docs/page-tools.md](./docs/page-tools.md): Detailed guide to the 5 page workbench tools.
+- [docs/project-built-in-skills.md](./docs/project-built-in-skills.md): Authoring & security guide for built-in and custom `@Skill` scripts.
+- [docs/dsh-integration.md](./docs/dsh-integration.md) & [docs/dsh-browser-readonly.md](./docs/dsh-browser-readonly.md): DSH SSE gateway protocol & `yunai_read_page` authorization flow.
+- [SECURITY.md](./SECURITY.md) & [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md): Security boundaries, vulnerability reporting, and license notices.

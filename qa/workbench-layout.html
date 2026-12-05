@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>网页工具 · 布局样本</title><div id="app"></div>
+<script type="module">
+const title='科技管理平台 · 研发项目立项与跨部门协同审批流程（长标题布局检查）';
+const page='https://oa.example.test/project/'+ 'long-project-route-'.repeat(8);
+const target={selector:'#project',tag:'INPUT',label:'项目编号与业务归属部门（较长控件名称）',text:'',frameUrl:page};
+const text='本条内容仅用于布局验证。说明较长时应自然换行，操作按钮保持清晰，正文与页面边界之间保留间距。';
+const tabs=[{id:1,title,url:page},{id:2,title:'WPS 内网部署 · 研发协作文档与批注处理记录',url:'https://wps.example.test/document/demo'}];
+const entries=[{id:'help',title:'项目编号填写规则与多部门会签说明（较长标题）',body:text.repeat(6),page,scope:'page',target,source:'organization',author:'研发管理平台运维与业务支持团队',version:'2026.10.26',enabled:true,updatedAt:Date.now()}];
+const monitor={id:'monitor',name:title,mode:'replay',enabled:false,status:'已暂停：登录已失效，请重新登录业务页面并核对打开路径。',entryUrl:page,target,steps:[],lastCheckAt:Date.now()};
+const draft={tabId:1,entryUrl:page,mode:'replay',target,steps:[{kind:'click',target}],baseline:text.repeat(3),recording:false};
+const state={cards:[{id:'field',label:'项目名称（用于跨系统回填的长字段）',value:text.repeat(4),source:{page,target},destination:{page,target},before:'旧的项目名称'}],status:'已收集 1 个字段，请核对目标页面和字段内容。',preview:{id:'preview',rows:[{label:'项目名称',before:'旧的项目名称',after:text.repeat(3)}]}};
+window.chrome={runtime:{sendMessage:async message=>{let result;switch(message.type){case 'yunai:tools:tabs':result=tabs;break;case 'yunai:tools:state':result={monitors:[monitor],notices:[{id:'notice',name:title,at:Date.now(),before:'流程状态：处理中',after:text.repeat(5)}],draft};break;case 'yunai:help:state':result={entries,draft:{target,page}};break;case 'yunai:incident:state':result={id:'incident',title,startedAt:Date.now(),active:false,status:'记录已停止，请核对后导出',events:[{id:'event',at:Date.now(),kind:'error',text:text.repeat(4),url:page}]};break;case 'yunai:transfer:state':result={state,mappings:[{id:'mapping',name:title,rows:[{}]}]};break;}return {ok:true,result};}},storage:{local:{get:async()=>({})},onChanged:{addListener(){},removeListener(){}}}};
+await import('/src/workbench/main.ts');
+</script></html>

@@ -1,0 +1,21 @@
+/* @yunai-skill
+{
+  "id": "my-browser-skill",
+  "name": "我的浏览器技能",
+  "description": "说明这个 Skill 会做什么。",
+  "aliases": ["我的技能"],
+  "naturalLanguageTriggers": ["帮我执行我的技能"],
+  "runtime": "browser",
+  "world": "ISOLATED",
+  "allowedMatches": ["https://*.example.com/*"],
+  "requiresConfirmation": true
+}
+*/
+(async () => {
+  try {
+    // 实现一次性、可重复执行的页面操作。
+    return { ok: true, message: "执行成功。" };
+  } catch (error) {
+    return { ok: false, message: error instanceof Error ? error.message : String(error) };
+  }
+})();

@@ -1,0 +1,22 @@
+{
+  "id": "export-annotated-html",
+  "name": "导出页面HTML",
+  "description": "导出清理后的主内容文字与结构，保留部分页面标记；不打包外部图片、样式或 CSS Highlight 效果。",
+  "aliases": [
+    "高亮后导出HTML",
+    "导出批注HTML",
+    "带标记页面存档"
+  ],
+  "naturalLanguageTriggers": [
+    "导出当前页面为带高亮的HTML",
+    "把页面批注存档为HTML"
+  ],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "requiresConfirmation": true
+}

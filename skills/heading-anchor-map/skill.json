@@ -1,0 +1,12 @@
+{
+  "id": "heading-anchor-map",
+  "name": "标题锚点清单",
+  "description": "扫描 h1–h4 为每个标题生成 id 锚点并下载映射清单，方便分享定位。",
+  "aliases": ["标题锚点", "生成标题目录锚点"],
+  "naturalLanguageTriggers": ["生成标题锚点清单", "给标题加锚点并导出"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

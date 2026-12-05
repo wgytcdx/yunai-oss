@@ -1,0 +1,22 @@
+{
+  "id": "date-normalize",
+  "name": "日期识别与高亮",
+  "description": "识别正文中的有效日期并高亮，返回统一格式示例；不会改写页面中的日期文字。",
+  "aliases": [
+    "页面日期规范化",
+    "日期统一格式",
+    "规范化页面日期"
+  ],
+  "naturalLanguageTriggers": [
+    "把页面日期统一成YYYY-MM-DD",
+    "高亮并统一页面日期格式"
+  ],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "requiresConfirmation": true
+}

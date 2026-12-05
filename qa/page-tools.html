@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><title>芋艿网页工具 · 交互验证页</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{font:16px/1.7 system-ui;color:#182849;background:#f5f7fb;max-width:850px;margin:24px auto;padding:0 12px}section{background:white;padding:20px;border:1px solid #dce3ed;border-radius:12px;margin:20px 0}label{display:block;margin:16px 0}input,textarea{display:block;width:100%;padding:12px;border:1px solid #cad4e2;border-radius:7px;font:inherit}button{max-width:100%;padding:9px 16px;border:1px solid #b9c9e3;background:#edf2ff;border-radius:7px;color:#2947bb;font:inherit;cursor:pointer}small{color:#64748b}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<h1>项目申请 · 演示页面</h1><p>本页只有测试数据，用于验证问号、原位编辑和字段搬运的页面交互。</p>
+<section><h2>申请信息</h2><label>项目编号<input id="project" value="DEMO-2026-042"/></label><label>需求说明<textarea id="description">我们需要优化内部工单处理流程，让同事更方便地找到待办事项。</textarea></label><p id="status">流程状态：处理中</p><button type="button" id="change">模拟状态变为已完成</button></section>
+<section><h2>目标系统 · 演示表单</h2><label>目标项目编号<input id="target-project" value=""/></label><label>目标需求说明<textarea id="target-description">等待填写</textarea></label><button id="preview-transfer">预览字段搬运</button><pre id="transfer-preview"></pre><button id="apply-transfer" disabled>确认回填测试字段</button><button id="undo-transfer" disabled>撤回测试回填</button><p id="transfer-status" role="status"></p></section><section><h2>本地界面验证</h2><p>问号使用产品实际渲染模块。存储与扩展通信在此页使用测试替身，不代表 Chrome 扩展实机验收。</p><button id="inline">改写需求说明</button><button id="help">显示管理员小问号</button><p id="feedback" role="status"></p></section>
+<script type="module">
+import {prepareTransfer,applyTransfer,undoTransfer,transferSummary} from "/src/shared/formTransfer.ts";
+import {describeTarget,elementLabel} from "/src/shared/domTargets.ts";
+import {showInlineEditor} from "/src/pageTools/inlineEdit.ts";
+import {initializeSiteHelp} from "/src/pageTools/siteHelp.ts";
+import {initializeIncident} from "/src/pageTools/incident.ts";
+import {pickElement} from "/src/pageTools/picker.ts";
+const state={yunaiSiteHelpV1:[{id:"qa-help",title:"项目编号填写说明",body:"请填写科技管理平台分配的项目编号，例如 DEMO-2026-042。\n不要填写工单编号。",page:location.href,scope:"page",target:{selector:"#project",tag:"INPUT",label:"项目编号",text:"",frameUrl:location.href},source:"organization",author:"平台管理员",version:"1.0",updatedAt:Date.now(),enabled:true}]};
+const listeners=[];window.chrome={runtime:{sendMessage:async message=>{if(message.type==='yunai:incident:stopCapture')listeners.forEach(fn=>fn({type:'yunai:incident:stop'},{},()=>{}));return {ok:true};},onMessage:{addListener(fn){listeners.push(fn);}}},storage:{local:{get:async key=>({[key]:state[key]})},onChanged:{addListener(){}}}};
+state.yunaiSiteHelpV1[0].title='项目编号填写规则与多部门会签说明（长标题）';state.yunaiSiteHelpV1[0].body+='\n'+('长说明应在浮层内部滚动，标题与关闭按钮保持可见。'.repeat(60));
+initializeIncident();
+const toolbar=document.createElement('button');toolbar.textContent='同时显示录制、选取和改写';toolbar.onclick=()=>{listeners.forEach(fn=>fn({type:'yunai:incident:start',id:'layout-test'},{},()=>{}));pickElement('请点击需要关注的流程状态或批注区域；这是一条用于检查小窗口换行的长提示。',()=>{});showInlineEditor(document.querySelector('#description'));};document.querySelector('#feedback').before(toolbar);
+document.querySelector("#help").onclick=()=>{initializeSiteHelp();document.querySelector("#feedback").textContent="管理员小问号已显示在项目编号右侧";document.querySelector("#help").disabled=true;};
+let plan;
+const status=document.querySelector('#transfer-status');
+document.querySelector('#preview-transfer').onclick=()=>{try{plan=prepareTransfer([['project','target-project'],['description','target-description']].map(([from,to])=>({label:elementLabel(document.querySelector('#'+to)),target:describeTarget(document.querySelector('#'+to)),value:document.querySelector('#'+from).value,expected:document.querySelector('#'+to).value})));document.querySelector('#transfer-preview').textContent=JSON.stringify(transferSummary(plan),null,2);document.querySelector('#apply-transfer').disabled=false;status.textContent='只显示预览，目标字段尚未改变';}catch(e){status.textContent=e.message;}};
+document.querySelector('#apply-transfer').onclick=()=>{try{applyTransfer(plan);status.textContent='已回填测试字段，未提交表单';document.querySelector('#apply-transfer').disabled=true;document.querySelector('#undo-transfer').disabled=false;}catch(e){status.textContent=e.message;}};
+document.querySelector('#undo-transfer').onclick=()=>{try{undoTransfer(plan);status.textContent='已恢复回填前的测试字段';document.querySelector('#undo-transfer').disabled=true;}catch(e){status.textContent=e.message;}};
+document.querySelector("#inline").onclick=()=>showInlineEditor(document.querySelector("#description"));
+document.querySelector("#change").onclick=()=>{document.querySelector("#status").textContent="流程状态：已完成";};
+</script></html>

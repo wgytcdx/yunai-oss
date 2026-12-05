@@ -1,0 +1,12 @@
+{
+  "id": "print-friendly-view",
+  "name": "打印友好视图",
+  "description": "注入打印样式（白底黑字、隐藏导航/广告/悬浮按钮、表格边框）并调用打印。",
+  "aliases": ["打印视图", "打印优化"],
+  "naturalLanguageTriggers": ["切换到打印友好视图", "优化后打印当前页面"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": true
+}

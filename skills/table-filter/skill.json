@@ -1,0 +1,12 @@
+{
+  "id": "table-filter",
+  "name": "表格临时筛选",
+  "description": "按关键词临时显示表格匹配行，不修改原始业务数据。",
+  "aliases": ["筛选表格行", "表格关键词过滤"],
+  "naturalLanguageTriggers": ["筛选当前页面表格", "按关键词过滤表格"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

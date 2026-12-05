@@ -1,0 +1,21 @@
+{
+  "id": "expand-all-collapsed",
+  "name": "一键展开折叠内容",
+  "description": "展开页面上 aria-expanded=false 的按钮、未打开的 details 以及含 collapsed 类名的折叠元素，返回展开数量。",
+  "aliases": [
+    "展开全部折叠",
+    "一键展开"
+  ],
+  "naturalLanguageTriggers": [
+    "展开页面所有折叠内容",
+    "把折叠区域全部展开"
+  ],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "requiresConfirmation": true
+}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>对话浮层 · 布局样本</title>
+<style>body{margin:0;font:14px/1.5 system-ui;background:#f4f7fc}nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px}button{font:inherit;padding:6px 10px;border:1px solid #cad4e2;border-radius:8px;background:white}</style><nav><button id="home">首页布局</button><button id="result">长回复布局</button><button id="side">切换侧栏</button><button id="menu">展开技能菜单</button></nav><div id="fixture"></div>
+<script type="module">
+import uiCss from '/src/shared/ui.css?inline';import mdCss from '/src/shared/markdown.css?inline';import procCss from '/src/shared/process.css?inline';import css from '/src/content/panel.css?inline';import source from '/src/content/index.ts?raw';import {contentLayoutStyles} from '/src/content/layout.ts';
+const host=document.querySelector('#fixture'),root=host.attachShadow({mode:'open'});
+const start=source.indexOf('const PANEL_TEMPLATE = `')+'const PANEL_TEMPLATE = `'.length;
+root.innerHTML=`<style>${uiCss}\n${css}\n${contentLayoutStyles}\n${procCss}\n${mdCss}</style><div class="yunai-layer">${source.slice(start,source.indexOf('`;',start)).replaceAll('${ICON_URL}','/icons/yunai-icon-48.png').replaceAll(/\$\{getUiIcon\("(close|send)"\)\}/g,(_,icon)=>icon==='close'?'×':'↑').replaceAll('${EMPTY_RESULT}','')}</div>`;
+const panel=root.querySelector('.yunai-panel'),result=root.querySelector('.yunai-result'),footer=root.querySelector('.yunai-footer'),home=root.querySelector('.yunai-quick-home');
+panel.style.cssText='display:block;left:8px;top:64px;max-height:calc(100dvh - 72px);';
+root.querySelector('.yunai-context-label').textContent='研发管理平台协同审批与研发项目立项（长标题）';
+root.querySelector('.yunai-close').onclick=()=>panel.style.display='none';
+root.querySelector('.yunai-selection').style.display='none';root.querySelector('.selection-actions').style.display='none';
+const render=(show)=>{panel.style.display='block';panel.classList.toggle('is-result-view',show);result.style.display=show?'block':'none';footer.style.display=show?'grid':'none';home.style.display=show?'none':'flex';};
+document.querySelector('#home').onclick=()=>render(false);
+document.querySelector('#result').onclick=()=>{result.innerHTML='<h2>项目审批流程说明</h2>'+('<p>这是用于检查滚动、段落、长网址和底部输入框的测试回复。请核对实际业务事实与流程状态。</p>'.repeat(20))+'<p>https://example.test/'+('long-route-'.repeat(40))+'</p>';render(true);};
+document.querySelector('#side').onclick=()=>{const side=panel.classList.toggle('is-side');panel.classList.toggle('is-floating',!side);panel.style.cssText=side?'display:block;top:64px;right:0;height:calc(100dvh - 64px)':'display:block;left:8px;top:64px;max-height:calc(100dvh - 72px)';};
+document.querySelector('#menu').onclick=()=>{const menu=root.querySelector(panel.classList.contains('is-result-view')?'.yunai-follow-up-skill-menu':'.yunai-quick-skill-menu');menu.innerHTML=Array.from({length:12},(_,i)=>'<div class="yunai-skill-option" role="option">/skill'+i+' · 研发审批与协作文档说明</div>').join('');menu.classList.toggle('is-visible');};render(false);
+</script></html>

@@ -1,0 +1,493 @@
+.yunai-loading-dots { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; }
+.yunai-loading-dots span {
+  width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+  animation: yunai-dot-bounce 1.2s ease-in-out infinite;
+}
+.yunai-loading-dots span:nth-child(2) { animation-delay: 130ms; }
+.yunai-loading-dots span:nth-child(3) { animation-delay: 260ms; }
+@keyframes yunai-dot-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: .42; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yunai-loading-dots span {
+    animation: yunai-dot-fade 1.2s ease-in-out infinite !important;
+  }
+  .yunai-loading-dots span:nth-child(2) { animation-delay: 130ms !important; }
+  .yunai-loading-dots span:nth-child(3) { animation-delay: 260ms !important; }
+  @keyframes yunai-dot-fade { 0%, 80%, 100% { opacity: .42; } 40% { opacity: 1; } }
+}
+
+.yunai-process {
+  margin: 0 0 8px;
+}
+
+.yunai-process > summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 3px 2px 8px 16px;
+  color: var(--yunai-muted, #667085);
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.yunai-process > summary::-webkit-details-marker {
+  display: none;
+}
+
+.yunai-process > summary::before {
+  content: "›";
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  color: var(--yunai-muted, #98a2b3);
+  font-size: 14px;
+  line-height: 1.2;
+  transition: transform 0.15s ease;
+}
+
+.yunai-process[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.yunai-process-title,
+.yunai-process-meta {
+  display: block;
+}
+
+.yunai-process-title {
+  color: var(--yunai-text-body, #475467);
+  font-weight: 600;
+}
+
+.yunai-process-meta {
+  overflow: hidden;
+  color: var(--yunai-muted, #667085);
+  font-size: 12px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.yunai-process-body {
+  padding: 0 2px 10px 16px;
+}
+
+.yunai-process-body .yunai-tool-events {
+  margin-top: 0;
+}
+
+.yunai-process-thinking {
+  margin: 0 0 7px;
+  color: var(--yunai-muted, #667085);
+  font-size: var(--yunai-text-xs, 12px);
+  line-height: var(--yunai-leading-snug, 1.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.yunai-thinking-note {
+  margin: 0 0 6px;
+  color: var(--yunai-muted, #667085);
+  font-size: var(--yunai-text-xs, 12px);
+  font-weight: 600;
+  line-height: var(--yunai-leading-snug, 1.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.yunai-tool-row > details > summary { cursor: pointer; }
+.yunai-tool-events { margin: 4px 0; padding: 0 0 0 var(--yunai-indent-list, 1.75em); }
+.yunai-tool-row { padding: 4px 0 4px 2px; color: var(--yunai-text-body, #475467); font-size: var(--yunai-text-xs, 12px); line-height: var(--yunai-leading-normal, 1.6); }
+.yunai-tool-row::marker { color: var(--yunai-muted, #667085); font-variant-numeric: tabular-nums; }
+.yunai-tool-row strong { color: var(--yunai-text-secondary, #344054); font-weight: 600; }
+.yunai-tool-summary { margin-left: 6px; overflow-wrap: anywhere; }
+.yunai-tool-detail pre {
+  max-width: 100%;
+  max-height: 160px;
+  overflow: auto;
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  background: var(--yunai-code-bg, #0b1024);
+  color: var(--yunai-code-text, #e7ebf8);
+  border: 1px solid var(--yunai-border, #d5deea);
+  border-radius: 6px;
+  font-family: var(--yunai-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.yunai-tool-detail small { display: block; margin-top: 5px; color: var(--yunai-muted, #5d697b); font-size: 12px; }
+
+.yunai-question-list {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.yunai-question-card {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--yunai-border, #d7e2f5);
+  border-radius: var(--yunai-radius-control, 12px);
+  background: var(--yunai-soft, #f8fbff);
+  padding: 12px 14px;
+  box-shadow: var(--yunai-shadow-card, none);
+  font-size: 12.5px;
+}
+
+.yunai-question-card.is-approval {
+  border-color: var(--yunai-warning-border, #fedf89);
+  background: var(--yunai-warning-bg, #fffcf5);
+}
+
+.yunai-question-card.is-unknown {
+  border-color: var(--yunai-border, #e4e7ec);
+  background: var(--yunai-soft, #fafbfc);
+}
+
+.yunai-question-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.yunai-question-head strong {
+  color: var(--yunai-text, #1d2939);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.yunai-question-tag {
+  flex: 0 0 auto;
+  border-radius: var(--yunai-radius-tag, 999px);
+  background: var(--yunai-warning-bg, #fffaeb);
+  color: var(--yunai-warning, #b54708);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+
+.yunai-question-detail {
+  margin: 0 0 8px;
+  border-radius: 8px;
+  background: var(--yunai-surface, #f1f5fb);
+  color: var(--yunai-text-body, #475467);
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.yunai-question-plan > summary {
+  color: var(--yunai-text-body, #475467);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.yunai-question-plan-body {
+  max-height: 220px;
+  margin-top: 6px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--yunai-surface, #ffffff);
+  padding: 8px 10px;
+}
+
+.yunai-question-plan-body .yunai-md {
+  font-size: 12px;
+}
+
+.yunai-question-tool {
+  margin: -2px 0 6px;
+  color: var(--yunai-warning, #b54708);
+  font: 12px/1.5 var(--yunai-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+.yunai-question-raw {
+  margin-top: 4px;
+}
+
+.yunai-question-raw > summary {
+  color: var(--yunai-muted, #667085);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.yunai-question-raw pre,
+.yunai-question-card pre {
+  max-height: 180px;
+  margin: 6px 0 0;
+  overflow: auto;
+  border: 1px solid var(--yunai-border, #d5deea);
+  border-radius: 6px;
+  background: var(--yunai-code-bg, #0b1024);
+  color: var(--yunai-code-text, #e7ebf8);
+  font: 12px/1.55 var(--yunai-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  padding: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.yunai-question-block {
+  margin-top: 8px;
+}
+
+.yunai-question-text {
+  margin: 0 0 6px;
+  color: var(--yunai-text-secondary, #344054);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.yunai-question-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.yunai-question-option {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--yunai-border, #d0d9e8);
+  border-radius: 8px;
+  background: var(--yunai-surface, #ffffff);
+  color: var(--yunai-text-secondary, #344054);
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.yunai-question-option strong {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.yunai-question-option small {
+  display: block;
+  color: var(--yunai-muted, #667085);
+  font-size: 12px;
+  line-height: 1.48;
+}
+
+.yunai-question-option:hover {
+  border-color: var(--yunai-primary-border, #8fb0f5);
+  background: var(--yunai-primary-soft, #f4f8ff);
+}
+
+.yunai-question-option.is-selected {
+  border-color: var(--yunai-primary, #3e5ce6);
+  background: var(--yunai-primary-soft, #eef4ff);
+  color: var(--yunai-primary, #2f4fd6);
+  font-weight: 600;
+}
+
+.yunai-question-option.is-selected small {
+  color: var(--yunai-primary, #4b66c9);
+}
+
+.yunai-question-custom,
+.yunai-question-input {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid var(--yunai-border, #d0d9e8);
+  border-radius: 8px;
+  background: var(--yunai-surface, #ffffff);
+  padding: 7px 10px;
+  color: var(--yunai-text, #344054);
+  font: 12.5px/1.5 inherit;
+}
+
+.yunai-question-custom:focus,
+.yunai-question-input:focus {
+  outline: none;
+  border-color: var(--yunai-primary, #3e5ce6);
+  box-shadow: var(--yunai-focus, 0 0 0 3px rgb(62 92 230 / 12%));
+}
+
+.yunai-question-custom.is-textarea {
+  min-height: 48px;
+  max-height: 180px;
+  resize: vertical;
+  font: 12.5px/1.6 inherit;
+}
+
+.yunai-question-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.yunai-question-select {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 6px;
+  font-size: var(--yunai-text-sm, 13px);
+}
+
+.yunai-question-source {
+  margin: 0 0 6px;
+  color: var(--yunai-muted, #667085);
+  font-size: var(--yunai-text-xs, 12px);
+  line-height: var(--yunai-leading-snug, 1.5);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.yunai-question-submit {
+  border: 1px solid var(--yunai-border, #d5deea);
+  border-radius: 8px;
+  background: var(--yunai-surface, #ffffff);
+  color: var(--yunai-text-secondary, #344054);
+  padding: 6px 12px;
+  font-size: var(--yunai-text-xs, 12px);
+  font-weight: 600;
+  line-height: var(--yunai-leading-snug, 1.5);
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.yunai-question-submit:hover:not(:disabled) {
+  border-color: var(--yunai-primary-border, #bdd3ff);
+  background: var(--yunai-primary-soft, #eef4ff);
+  color: var(--yunai-primary-hover, #2f4fd6);
+}
+
+.yunai-question-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.yunai-question-submit.is-primary {
+  background: var(--yunai-primary-bg, #3e5ce6);
+  border-color: transparent;
+  color: var(--yunai-primary-fg, #ffffff);
+  font-weight: 600;
+}
+
+.yunai-question-submit.is-primary:hover:not(:disabled) {
+  background: var(--yunai-primary-bg-hover, #2f4fd6);
+  border-color: transparent;
+  color: var(--yunai-primary-fg, #ffffff);
+}
+
+.yunai-question-submit.is-danger {
+  color: var(--yunai-danger, #b42318);
+  border-color: var(--yunai-danger-border, #f5b9b4);
+  background: var(--yunai-danger-bg, #fff1f0);
+}
+
+.yunai-question-submit.is-danger:hover:not(:disabled) {
+  border-color: var(--yunai-danger, #e09b95);
+  background: var(--yunai-danger-bg, #ffe4e1);
+  color: var(--yunai-danger, #8e2018);
+}
+
+.yunai-question-reject {
+  border: 1px solid var(--yunai-danger-border, #f5b9b4);
+  border-radius: 8px;
+  background: var(--yunai-surface, #ffffff);
+  color: var(--yunai-danger, #b42318);
+  padding: 6px 12px;
+  font-size: var(--yunai-text-xs, 12px);
+  font-weight: 600;
+  line-height: var(--yunai-leading-snug, 1.5);
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.yunai-question-reject:hover:not(:disabled) {
+  border-color: var(--yunai-danger, #e09b95);
+  background: var(--yunai-danger-bg, #fff1f0);
+}
+
+.yunai-question-reject:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.yunai-question-status {
+  color: var(--yunai-muted, #667085);
+  font-size: 12px;
+}
+
+.yunai-question-done {
+  margin: 4px 0 0;
+  color: var(--yunai-success, #067647);
+  font-size: 12px;
+}
+
+.yunai-source-card {
+  margin-top: 10px;
+  border: 1px solid var(--yunai-border, #e0e7f2);
+  border-radius: 10px;
+  background: var(--yunai-soft, #f8fafc);
+  overflow: hidden;
+}
+
+.yunai-source-card summary {
+  cursor: pointer;
+  color: var(--yunai-text-body, #475467);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 10px;
+}
+
+.yunai-source-card pre {
+  max-height: 160px;
+  margin: 0;
+  overflow: auto;
+  border-top: 1px solid var(--yunai-border-subtle, #e8edf4);
+  background: var(--yunai-code-bg, #0b1024);
+  color: var(--yunai-code-text, #e7ebf8);
+  font: 12px/1.55 var(--yunai-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  padding: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.yunai-source-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.yunai-source-tag {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--yunai-border, #dce4f2);
+  border-radius: var(--yunai-radius-tag, 999px);
+  background: var(--yunai-soft, #f8faff);
+  color: var(--yunai-text-body, #475467);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+}
+
+.yunai-source-tag::before {
+  color: var(--yunai-primary, #2d5be3);
+  content: "文件";
+  font-size: 11.5px;
+  font-weight: 700;
+}

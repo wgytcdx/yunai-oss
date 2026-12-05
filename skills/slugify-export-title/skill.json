@@ -1,0 +1,12 @@
+{
+  "id": "slugify-export-title",
+  "name": "页面标题转文件名",
+  "description": "把当前网页标题转换为安全的 slug 文件名，去除特殊字符、空格转短横线并保留来源域名。",
+  "aliases": ["标题转文件名", "安全文件名"],
+  "naturalLanguageTriggers": ["把页面标题转成文件名", "生成安全的导出文件名"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

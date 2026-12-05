@@ -1,0 +1,12 @@
+{
+  "id": "form-field-inventory",
+  "name": "表单字段清单",
+  "description": "列出当前页面表单字段名称、类型和必填状态，便于核对内网业务表单。",
+  "aliases": ["查看表单字段", "表单检查"],
+  "naturalLanguageTriggers": ["列出当前页面表单字段", "检查表单必填项"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

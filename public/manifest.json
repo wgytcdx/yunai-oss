@@ -1,0 +1,151 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "135",
+  "name": "芋艿",
+  "version": "1.7.0",
+  "description": "本地优先的网页智能工作助手，支持资料阅读、划词处理、离线截图 OCR、字段搬运、状态关注、故障现场与 33+ 浏览器技能，可直连主流模型 API、DSH 或自定义流式服务。",
+  "permissions": [
+    "sidePanel",
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "history",
+    "bookmarks",
+    "offscreen",
+    "scripting",
+    "userScripts",
+    "alarms",
+    "webNavigation",
+    "clipboardRead",
+    "clipboardWrite",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "assets/background.js"
+  },
+  "icons": {
+    "16": "icons/yunai-icon-16.png",
+    "32": "icons/yunai-icon-32.png",
+    "48": "icons/yunai-icon-48.png",
+    "128": "icons/yunai-icon-128.png"
+  },
+  "action": {
+    "default_title": "芋艿",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/yunai-icon-16.png",
+      "32": "icons/yunai-icon-32.png",
+      "48": "icons/yunai-icon-48.png",
+      "128": "icons/yunai-icon-128.png"
+    }
+  },
+  "options_page": "options.html",
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; worker-src 'self'; object-src 'self';",
+    "sandbox": "sandbox allow-scripts; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:; object-src 'self';"
+  },
+  "sandbox": {
+    "pages": [
+      "ocr-sandbox.html"
+    ]
+  },
+  "commands": {
+    "yunai-explore": {
+      "suggested_key": {
+        "default": "Ctrl+J",
+        "mac": "Command+J"
+      },
+      "description": "芋艿截图识别"
+    },
+    "yunai-chat": {
+      "suggested_key": {
+        "default": "Ctrl+K",
+        "mac": "Command+K"
+      },
+      "description": "芋艿直接对话"
+    },
+    "yunai-analyze": {
+      "suggested_key": {
+        "default": "Ctrl+L",
+        "mac": "Command+L"
+      },
+      "description": "芋艿选中文字处理"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "assets/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "assets/frameBridge.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "assets/pageTools.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/yunai-icon.svg",
+        "icons/yunai-icon-16.png",
+        "icons/yunai-icon-32.png",
+        "icons/yunai-icon-48.png",
+        "icons/yunai-icon-128.png",
+        "icons/alarm-clock.svg"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "use_dynamic_url": true
+    },
+    {
+      "resources": [
+        "ocr/worker.min.js",
+        "ocr/core/tesseract-core-lstm.wasm.js",
+        "ocr/core/tesseract-core-lstm.wasm",
+        "ocr/core/tesseract-core-simd-lstm.wasm.js",
+        "ocr/core/tesseract-core-simd-lstm.wasm",
+        "ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+        "ocr/core/tesseract-core-relaxedsimd-lstm.wasm",
+        "ocr/lang/eng.traineddata.gz",
+        "ocr/lang/chi_sim.traineddata.gz"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "optional_permissions": [
+    "notifications",
+    "webRequest"
+  ]
+}

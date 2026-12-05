@@ -1,0 +1,12 @@
+{
+  "id": "image-alt-audit",
+  "name": "图片替代文本体检",
+  "description": "统计页面图片的 alt 情况，列出缺失 alt、空 alt 及 alt 与文件名相同的图片并返回计数汇总。",
+  "aliases": ["图片alt检查", "图片无障碍体检"],
+  "naturalLanguageTriggers": ["检查页面图片的alt", "统计图片替代文本问题"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "export-table-csv",
+  "name": "表格导出CSV",
+  "description": "把当前网页的 HTML 表格导出为可用 Excel 打开的本地 CSV。",
+  "aliases": ["导出表格", "下载表格CSV"],
+  "naturalLanguageTriggers": ["导出当前页面表格", "把网页表格保存为CSV"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

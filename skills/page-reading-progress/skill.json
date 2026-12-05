@@ -1,0 +1,12 @@
+{
+  "id": "page-reading-progress",
+  "name": "阅读进度条",
+  "description": "在页面顶部插入细进度条并随滚动更新宽度，可重复执行先移除旧条。",
+  "aliases": ["阅读进度", "页面进度条"],
+  "naturalLanguageTriggers": ["显示页面阅读进度条", "在顶部加阅读进度"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

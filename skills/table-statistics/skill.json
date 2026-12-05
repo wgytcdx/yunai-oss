@@ -1,0 +1,12 @@
+{
+  "id": "table-statistics",
+  "name": "表格数值统计",
+  "description": "对当前网页表格的指定数值列计算数量、合计、平均值和极值。",
+  "aliases": ["统计表格列", "表格求和"],
+  "naturalLanguageTriggers": ["统计当前表格数值", "计算表格列合计"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

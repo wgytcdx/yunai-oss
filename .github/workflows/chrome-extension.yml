@@ -1,0 +1,83 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Extension & Gateway
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify version lockstep and public privacy audit
+        run: npm run release:check
+
+      - name: Run type-check, tests, build, and bundle budgets
+        run: npm run check
+
+      - name: Package deterministic MV3 extension ZIP
+        run: npm run pack:zip
+
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Check native toolbar popup geometry
+        run: xvfb-run -a node scripts/check-toolbar-popup.mjs chrome
+
+      - name: Upload extension ZIP artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yunai-chrome-mv3-zip
+          path: release-artifacts/*.zip
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Download verified extension ZIP
+        uses: actions/download-artifact@v4
+        with:
+          name: yunai-chrome-mv3-zip
+          path: release-artifacts
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ZIP_FILE="release-artifacts/yunai-${TAG}-chrome-mv3.zip"
+          test -f "$ZIP_FILE"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP_FILE" --clobber
+          else
+            gh release create "$TAG" "$ZIP_FILE" --title "芋艿 (Yunai) ${TAG}" --generate-notes
+          fi

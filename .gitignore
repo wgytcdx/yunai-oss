@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+release-artifacts/
+.DS_Store
+*.log
+*.zip
+*.crx
+*.pem
+*.key
+.env*
+eval/
+*.xlsx
+yunai-demo-video/node_modules/

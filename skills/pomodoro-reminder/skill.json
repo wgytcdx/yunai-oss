@@ -1,0 +1,12 @@
+{
+  "id": "pomodoro-reminder",
+  "name": "番茄专注提醒",
+  "description": "输入专注时长后在当前页面计时，到点以顶部悬浮消息提醒休息。",
+  "aliases": ["番茄钟", "专注提醒"],
+  "naturalLanguageTriggers": ["开始一个番茄钟", "提醒我休息"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": true
+}

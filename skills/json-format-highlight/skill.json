@@ -1,0 +1,12 @@
+{
+  "id": "json-format-highlight",
+  "name": "JSON美化高亮",
+  "description": "找到页面中形似 JSON 的 pre/code 或选中文本，解析并格式化为 2 空格缩进并高亮。",
+  "aliases": ["JSON格式化", "JSON美化"],
+  "naturalLanguageTriggers": ["美化页面中的JSON", "格式化并高亮JSON"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": true
+}

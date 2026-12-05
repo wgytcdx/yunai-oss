@@ -1,0 +1,22 @@
+{
+  "id": "ocr-image-alt",
+  "name": "图片文本检查",
+  "description": "盘点图片与替代文本，标记缺失 alt 的图片；不识别图片像素，文字识别请使用截图 OCR。",
+  "aliases": [
+    "图片文字提取占位",
+    "图片OCR清单",
+    "图片替代文本盘点"
+  ],
+  "naturalLanguageTriggers": [
+    "盘点页面图片的替代文本",
+    "统计图片缺少alt的情况"
+  ],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "requiresConfirmation": false
+}

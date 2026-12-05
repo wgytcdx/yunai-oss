@@ -1,0 +1,11 @@
+- insert:
+    - id: yunai-gateway
+      name: dsh-yunai-gateway
+      config:
+        token: ""
+        allowExtensionOrigins: true
+        allowedOrigins: []
+        cwd: ""
+        timeoutMs: 3600000
+        standalonePort: 0
+        browserReadEnabled: false

@@ -1,0 +1,21 @@
+{
+  "id": "lazy-load-images",
+  "name": "图片懒加载补全",
+  "description": "把页面中 loading=lazy 或未加载的图片强制立即加载。",
+  "aliases": [
+    "强制加载图片",
+    "图片懒加载补全"
+  ],
+  "naturalLanguageTriggers": [
+    "强制加载页面所有图片",
+    "补全未加载的懒加载图片"
+  ],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "requiresConfirmation": true
+}

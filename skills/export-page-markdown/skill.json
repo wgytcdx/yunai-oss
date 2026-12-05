@@ -1,0 +1,12 @@
+{
+  "id": "export-page-markdown",
+  "name": "页面导出Markdown",
+  "description": "将当前内网页面的标题、段落、列表和代码整理为本地 Markdown 文件。",
+  "aliases": ["导出页面", "保存页面Markdown"],
+  "naturalLanguageTriggers": ["把当前页面导出为Markdown", "保存当前页面为Markdown"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "inline-style-audit",
+  "name": "内联样式审计",
+  "description": "统计含 style 属性的元素数量并列出高频内联样式属性。",
+  "aliases": ["行内样式审计", "内联样式统计"],
+  "naturalLanguageTriggers": ["审计页面内联样式", "统计行内style属性"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

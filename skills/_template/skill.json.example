@@ -1,0 +1,12 @@
+{
+  "id": "my-browser-skill",
+  "name": "我的浏览器技能",
+  "description": "说明这个 Skill 会做什么。",
+  "aliases": ["我的技能"],
+  "naturalLanguageTriggers": ["帮我执行我的技能"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["https://*.example.com/*"],
+  "requiresConfirmation": true
+}

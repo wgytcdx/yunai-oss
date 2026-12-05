@@ -1,0 +1,12 @@
+{
+  "id": "copy-selection-markdown",
+  "name": "选中内容转Markdown",
+  "description": "读取当前选中的文字，整理为 Markdown 段落与列表并复制到剪贴板，返回字符数。",
+  "aliases": ["选区转Markdown", "复制选中文本"],
+  "naturalLanguageTriggers": ["把选中的内容转成Markdown", "复制选中文字为Markdown"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

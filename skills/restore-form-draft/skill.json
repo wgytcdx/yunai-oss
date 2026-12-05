@@ -1,0 +1,12 @@
+{
+  "id": "restore-form-draft",
+  "name": "恢复表单草稿",
+  "description": "把当前站点同一路径保存的表单草稿恢复到页面字段。",
+  "aliases": ["恢复已填表单", "读取表单草稿"],
+  "naturalLanguageTriggers": ["恢复当前表单草稿", "把表单草稿填回来"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": true
+}

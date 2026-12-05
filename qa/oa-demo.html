@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><title>科技管理平台式流程 · 本地模拟</title>
+<style>body{font:16px/1.7 system-ui;color:#182849;background:#f5f7fb;max-width:900px;margin:40px auto}section{background:white;border:1px solid #dce3ed;border-radius:12px;padding:24px;margin:20px 0}button,input,select{font:inherit;padding:9px 14px;border:1px solid #cad4e2;border-radius:7px}button{background:#edf2ff;color:#2947bb;cursor:pointer}.hint{color:#64748b;font-size:13px}[hidden]{display:none!important}</style>
+<h1>内部 tab 不可刷新 · 本地模拟</h1><p>此页使用测试数据模拟科技管理平台式导航。刷新会回到首页，已打开的流程 tab 不会恢复。</p>
+<section><button id="open-process" type="button">项目流程</button><span class="hint">先打开列表，再按编号查询</span></section>
+<section id="process-list" hidden><h2>流程列表</h2><label>搜索流程编号 <input id="process-search" name="search" placeholder="搜索流程编号"/></label><button id="query-process" type="button">查询</button><p id="query-result"></p><button id="open-detail" type="button" hidden>查看流程</button></section>
+<section id="process-detail" hidden><h2 id="identity">DEMO-OA-001 · 项目申请</h2><p id="process-status"></p></section>
+<section><h2>测试控制台</h2><p class="hint">下列按钮只用于测试，勿录入监控路径。模拟状态存在此浏览器的本地存储中，供新检查页读取。</p><label>模拟服务端状态 <select id="remote-status"><option>处理中</option><option>已通过</option><option>退回补充</option></select></label><button id="change-remote" type="button">更新测试状态</button><button id="demo-replay" type="button">演示产品回放逻辑</button><p id="feedback" role="status"></p></section>
+<script type="module">
+import {executeReplayStep,readTarget} from '/src/shared/domTargets.ts';
+const node=id=>document.getElementById(id), key='yunai-qa-oa-status';
+node('remote-status').value=localStorage.getItem(key)||'处理中';
+node('open-process').onclick=()=>node('process-list').hidden=false;
+node('query-process').onclick=()=>{const found=node('process-search').value==='DEMO-OA-001';node('query-result').textContent=found?'找到 1 条流程':'请输入 DEMO-OA-001';node('open-detail').hidden=!found;};
+node('open-detail').onclick=()=>{node('process-detail').hidden=false;node('process-status').textContent='流程状态：'+(localStorage.getItem(key)||'处理中');};
+node('change-remote').onclick=()=>{localStorage.setItem(key,node('remote-status').value);node('feedback').textContent='测试状态已更新，下次打开流程时读取新值';};
+node('demo-replay').onclick=()=>{
+  const target=(selector,tag,label)=>({selector,tag,label,text:'',frameUrl:location.href});
+  try{
+    executeReplayStep({kind:'click',target:target('#open-process','BUTTON','项目流程')});
+    executeReplayStep({kind:'input',target:target('#process-search','INPUT','搜索流程编号'),value:'DEMO-OA-001'});
+    executeReplayStep({kind:'click',target:target('#query-process','BUTTON','查询')});
+    executeReplayStep({kind:'click',target:target('#open-detail','BUTTON','查看流程')});
+    node('feedback').textContent='产品 DOM 回放模块读取结果：'+readTarget(target('#process-status','P',''),'DEMO-OA-001');
+  }catch(error){node('feedback').textContent=error.message;}
+};
+</script></html>

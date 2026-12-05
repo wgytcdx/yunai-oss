@@ -1,0 +1,12 @@
+{
+  "id": "link-health-probe",
+  "name": "失效链接体检",
+  "description": "遍历同源链接并用 HEAD 请求探测可达性，汇总正常、失效与跳过的外站数量。",
+  "aliases": ["链接巡检", "同源链接检测"],
+  "naturalLanguageTriggers": ["检查页面链接是否失效", "巡检同源链接可达性"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": false
+}

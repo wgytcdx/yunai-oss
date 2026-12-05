@@ -1,0 +1,17 @@
+{
+  "id": "keep-login-alive",
+  "name": "定时刷新登录态",
+  "description": "在当前业务页面周期性发起低影响的同页请求，以延续空闲登录会话。",
+  "aliases": ["保持登录态", "保持登录", "刷新登录态"],
+  "naturalLanguageTriggers": ["定时刷新登录态", "保持登录态", "让登录态一直保持", "保持当前系统登录"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": true,
+  "schedule": {
+    "defaultIntervalMinutes": 10,
+    "minIntervalMinutes": 1,
+    "maxIntervalMinutes": 720
+  }
+}

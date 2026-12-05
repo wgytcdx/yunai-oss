@@ -1,0 +1,21 @@
+{
+  "id": "password-strength-guide",
+  "name": "密码强度提示",
+  "description": "读取页面密码框当前值的长度与字符类别（不显示明文），给出强度提示。",
+  "aliases": [
+    "口令强度检查",
+    "密码强度评估"
+  ],
+  "naturalLanguageTriggers": [
+    "检查当前密码框强度",
+    "评估页面密码强度"
+  ],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "requiresConfirmation": true
+}

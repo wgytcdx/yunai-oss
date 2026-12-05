@@ -1,0 +1,12 @@
+{
+  "id": "save-form-draft",
+  "name": "保存表单草稿",
+  "description": "把当前页面可编辑表单字段暂存到本浏览器，供同一页面刷新后恢复。",
+  "aliases": ["暂存表单", "备份表单填写"],
+  "naturalLanguageTriggers": ["保存当前表单草稿", "暂存已填写的表单"],
+  "runtime": "browser",
+  "entry": "browser.js",
+  "world": "ISOLATED",
+  "allowedMatches": ["http://*/*", "https://*/*"],
+  "requiresConfirmation": true
+}
