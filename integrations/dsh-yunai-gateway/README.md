@@ -1,4 +1,4 @@
-# dsh-yunai-gateway 0.3.3
+# dsh-yunai-gateway 0.3.4
 
 DSH 的 HTTP/SSE 扩展网关，提供实时流式对话（订阅 `agent/assistant-stream` 逐分片推送并兼容持久 `assistant/message` 结算）、工具事件、提问与审批应答、取消和定向归档。启用 `browserReadEnabled` 后注册 `yunai_read_page`，由芋艿扩展逐次选择页面、预览并确认回传正文。
 

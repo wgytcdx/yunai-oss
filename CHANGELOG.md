@@ -1,5 +1,11 @@
 # 版本变更记录
 
+## 1.7.3 - 2026-12-05
+
+- 对标 `agent-console` 全面升级中英双语文档体系与 `LINUX DO` 社区致谢：重构简体中文默认首页 `README.md`、完整英文版 `README.en.md` 与高清产品宣传手册 `docs/product-showcase.md`，补齐项目痛点对比、「五位一体」完全体协同拓扑图、五大核心特性拆解、典型使用场景闭环表、完整专题文档索引表、行内版本变更摘要，以及完整开源协议说明与 `LINUX DO` 社区认可致谢章节。
+- 新增《开箱接入指南与智能体提示词库》（`docs/agent-onboarding.md`）并同步更新 `llms.txt`：提供面向 Claude Code / Codex / Cursor / Antigravity 的 4 段即粘即用提示词卡片（自动构建打包、专属网站 `@Skill` 定制、`dsh-yunai-gateway` 联调与提交前开源合规自检）。
+- 统一 `integrations/dsh-yunai-gateway`（`0.3.4`）`package.json` 描述字段为中文并与网关文档版本锁步对齐。
+
 ## 1.7.2 - 2026-12-05
 
 - 云端原生扩展弹窗冒烟测试切换至官方 Chrome for Testing：适配品牌版 Chrome 137+ 移除 `--load-extension` 的上游变更，在 GitHub Actions 中通过 `@puppeteer/browsers` 安装原生 Chrome for Testing 二进制执行 MV3 Service Worker 与工具栏弹窗几何实测。

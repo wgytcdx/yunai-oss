@@ -1,9 +1,9 @@
 {
   "name": "dsh-yunai-gateway",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "license": "MIT",
-  "description": "HTTP/SSE extension gateway bridging DSH Agent sessions and controlled browser page reading for yunai.",
+  "description": "芋艿（yunai）配套的零外部依赖 DSH HTTP/SSE 实时流式协同与受控页面只读网关。",
   "type": "module",
   "main": "index.js",
   "exports": {

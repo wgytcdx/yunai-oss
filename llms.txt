@@ -1,13 +1,13 @@
-# Yunai / 芋艿 (v1.7.2) — LLM & Agent Context Index
+# Yunai / 芋艿 (v1.7.3) — LLM & Agent Context Index
 
-> Local-first, zero-telemetry Chrome / Edge Manifest V3 intelligent web assistant extension: selection actions, native SidePanel, offline WASM Tesseract OCR, 33 built-in `@Skill` browser automations, 5-in-1 page workbench, and pluggable AI channels (OpenAI / Anthropic / Gemini Direct API, DSH Agent SSE Gateway, or Custom HTTP Stream).
+> Local-first, zero-telemetry Chrome / Edge Manifest V3 intelligent web assistant extension: selection actions, native SidePanel, offline WASM Tesseract OCR, 33 built-in `@Skill` browser automations, 5-in-1 page workbench, and pluggable AI channels (OpenAI / Anthropic / Gemini Direct API, DSH Agent SSE Gateway `0.3.4`, or Custom HTTP Stream).
 
 ## 1. Required Prerequisites (Minimum to Run)
 - **Browser**: Google Chrome or Microsoft Edge `>= 135` (Manifest V3, `sidePanel`, `offscreen`, `userScripts`).
-- **Build Runtime (for source builds)**: Node.js `>= 20.11` (Node.js 22 LTS recommended). End users can alternatively load the pre-built `yunai-v1.7.2-chrome-mv3.zip` from GitHub Releases without Node.js.
+- **Build Runtime (for source builds)**: Node.js `>= 20.11` (Node.js 22 LTS recommended). End users can alternatively load the pre-built `yunai-v1.7.3-chrome-mv3.zip` from GitHub Releases without Node.js.
 - **At Least One AI Channel (or Local Demo Mode)**:
-  1. **Model API Direct (Out-of-the-Box Default, `serviceMode: "external"`)**: Standard OpenAI-compatible Chat Completions, Anthropic Messages, or Google Gemini SSE API.
-  2. **Optional DSH Agent (`serviceMode: "dsh"`)**: Connects to local/intranet DSH via the bundled zero-npm-dependency HTTP/SSE gateway (`integrations/dsh-yunai-gateway`), supporting real-time token streaming, interactive approval/question cards, and user-approved `yunai_read_page`.
+  1. **Model API Direct (Out-of-the-Box Default, `serviceMode: "external"`)**: Standard OpenAI-compatible Chat Completions (including local Ollama / vLLM / Magpie gateways), Anthropic Messages, or Google Gemini SSE API.
+  2. **Optional DSH Agent (`serviceMode: "dsh"`)**: Connects to local/intranet DSH via the bundled zero-npm-dependency HTTP/SSE gateway (`integrations/dsh-yunai-gateway` `0.3.4`), supporting real-time token streaming, interactive approval/question cards, and user-approved `yunai_read_page`.
   3. **Optional Custom HTTP Stream (`serviceMode: "internal"`)**: Connects to a self-hosted enterprise POST streaming endpoint.
   4. **Offline Demo Mode (`demoMode: true`)**: Zero network requests; exercises full UI flows locally.
 
@@ -29,7 +29,8 @@
 
 ## 4. Key Documentation Map
 - [AGENTS.md](./AGENTS.md): **Mandatory Dual-Repo SOP** — NEVER edit `../yunai-oss` directly (blocked by `pre-commit` hook); always develop in `yunai` and run `npm run release:sync`.
-- [README.md](./README.md) / [README.en.md](./README.en.md): Bilingual overview, architecture diagram, prerequisites matrix, and 3-step quick start.
+- [README.md](./README.md) / [README.en.md](./README.en.md): Bilingual overview, 5-piece workflow diagram, architecture, prerequisites matrix, and 3-step quick start.
+- [docs/agent-onboarding.md](./docs/agent-onboarding.md): Human & Agent onboarding guide with 4 copy-paste prompts for building, authoring `@Skill` scripts, and pairing `dsh-yunai-gateway`.
 - [docs/product-showcase.md](./docs/product-showcase.md): High-resolution `@2x` live visual showcase across themes and surfaces.
 - [docs/page-tools.md](./docs/page-tools.md): Detailed guide to the 5 page workbench tools.
 - [docs/project-built-in-skills.md](./docs/project-built-in-skills.md): Authoring & security guide for built-in and custom `@Skill` scripts.
